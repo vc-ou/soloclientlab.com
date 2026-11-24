@@ -117,15 +117,14 @@ export default async function HomePage() {
 
       <section className="scl-section container" id="leadradar">
         <div className="scl-section-heading">
-          <div><div className="scl-mono">Featured tool · Beta · Access requests open</div><h2>One focused tool for a recurring problem.</h2></div>
-          <p>Start with a real workflow. If it helps, keep it. If it doesn&apos;t, move on without a bloated setup.</p>
+          <div><div className="scl-mono">Tools from the case files</div><h2>The tool came after the judgment.</h2></div>
+          <p>When one stuck step keeps repeating, I build the smallest thing that removes it. No pretend launch dates.</p>
         </div>
         <div className="scl-featured">
           <div>
-            <div className="scl-mono">LeadRadar · A tool built earlier, still available</div>
             <h3>Find useful demand signals before they disappear.</h3>
             <p>Turn scattered public conversations into a reviewable list of opportunities, so you can decide what deserves a follow-up.</p>
-            <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See LeadRadar in action <span aria-hidden="true">→</span></Link>
+            <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See the tool behind the case files <span aria-hidden="true">→</span></Link>
           </div>
           <ProductWindow compact />
         </div>
@@ -133,49 +132,20 @@ export default async function HomePage() {
 
       <section className="scl-section container" id="about">
         <div className="scl-section-heading">
-          <div><div className="scl-mono">Problems we work on</div><h2>Make the repetitive parts of solo work easier to run.</h2></div>
-          <p>The tools may change. The goal stays simple: less sorting, less remembering, more useful work.</p>
+          <div><div className="scl-mono">The method · four moves</div><h2>One real scene, one stuck step, one change.</h2></div>
+          <p>Every case file follows the same four moves. The tools come after the judgment — never before.</p>
         </div>
         <div className="scl-problem-list">
           {[
-            ["Find opportunities", "Spot the useful request inside a noisy stream of information."],
-            ["Organize client work", "Keep context, decisions, and next steps where you can find them."],
-            ["Follow up consistently", "Turn a good intention into a small, visible action."],
-            ["Automate the repetitive", "Move recurring sorting and handoffs out of your head."]
+            ["Spot the stuck step", "Isolate the single bottleneck in a real workflow — no broad \"growth\" advice."],
+            ["Make one change", "Test the smallest possible fix: a pricing tweak, a filter rule, or a one-page script."],
+            ["Publish the blind spot", "Write down where the judgment could be wrong before seeing the outcome."],
+            ["Verify with numbers", "Track real metrics; turn repeated fixes into lightweight tools."]
           ].map(([title, body], index) => (
             <div className="scl-problem" key={title}>
               <span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="scl-section container" id="tools">
-        <div className="scl-section-heading">
-          <div><div className="scl-mono">Tool shelf</div><h2>Focused software, not a giant suite.</h2></div>
-          <p>Every product should earn its place by making one part of independent work noticeably easier.</p>
-        </div>
-        <div className="scl-tool-shelf">
-          <Link className="scl-guide scl-tool-card" href={leadRadarProductHref} prefetch={false}><div className="scl-mono">Beta · Access requests open</div><h3>LeadRadar</h3><p>Review public buying and sourcing signals before they get buried.</p><div className="scl-guide-meta">EARLIER TOOL · → VIEW TOOL</div></Link>
-          <div className="scl-tool-note"><div className="scl-mono">What we&apos;re working on</div><h3>More focused tools, only when they earn their place.</h3><p>New products will appear here when they solve a real, repeated bottleneck. No pretend launch dates.</p></div>
-        </div>
-      </section>
-
-      <section className="scl-section container" id="how-it-helps">
-        <div className="scl-section-heading">
-          <div><div className="scl-mono">How it helps</div><h2>Turn scattered conversations into a review queue.</h2></div>
-          <p>Find the signal, keep the context, and decide what deserves a follow-up without sorting the same information twice.</p>
-        </div>
-        <div className="scl-workflow">
-          <div className="scl-workflow-copy">
-            <ol className="scl-workflow-steps">
-              <li><b>01</b><span><strong>Find the signal</strong><small>Spot a relevant request inside a noisy public conversation.</small></span></li>
-              <li><b>02</b><span><strong>Review the context</strong><small>Keep the source language and buying detail together.</small></span></li>
-              <li><b>03</b><span><strong>Decide the next step</strong><small>Follow up when the opportunity actually makes sense.</small></span></li>
-            </ol>
-            <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See LeadRadar in action <span aria-hidden="true">→</span></Link>
-          </div>
-          <ProductWindow compact />
         </div>
       </section>
 
@@ -200,9 +170,9 @@ export default async function HomePage() {
 
       <section className="scl-closing container">
         <div className="scl-mono">Start small</div>
-        <h2>Start with one useful workflow.</h2>
-        <p>Try the tool that solves today&apos;s bottleneck. Add nothing you don&apos;t need.</p>
-        <Link className="button primary" href="/products" prefetch={false}>Explore tools <span aria-hidden="true">→</span></Link>
+        <h2>Start with one scene.</h2>
+        <p>Pick a stuck step, change one thing, and record what happened. Use the tool only where it earns its place.</p>
+        <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See the tool behind the case files <span aria-hidden="true">→</span></Link>
       </section>
     </div>
   );

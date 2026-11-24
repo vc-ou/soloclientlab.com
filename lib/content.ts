@@ -11,36 +11,6 @@ export const publicSocialProof = {
   demandSignalsDisplay: "Early field notes"
 } as const;
 
-export const homepageBottlenecks = [
-  {
-    title: "Signals disappear in noisy public threads",
-    body: "Useful buying, sourcing, and workflow questions get buried inside comments, accounts, and keyword paths before anyone can review them."
-  },
-  {
-    title: "Manual review does not scale",
-    body: "Teams can scan comments by hand for a while, but the process becomes inconsistent when volume rises or multiple people need to review the same signal."
-  },
-  {
-    title: "Research needs a product loop",
-    body: "A pattern is only useful when it can move from article insight into a real workflow, configuration, review, export, and follow-up decision."
-  }
-] as const;
-
-export const homepageNextSteps = [
-  {
-    title: "Name the signal source",
-    body: "Start from the public threads, keywords, accounts, or comments where real demand language already appears."
-  },
-  {
-    title: "Connect research to a workflow",
-    body: "Use research to explain the repeated friction, then test whether a lightweight product can make that step easier."
-  },
-  {
-    title: "Review before claiming validation",
-    body: "Treat page views and self-tests as weak signals; product use, configuration, export, and business feedback are stronger."
-  }
-] as const;
-
 export const topicLabels: Record<TopicTag, string> = {
   manufacturing_social_lead_discovery: "Manufacturing Social Lead Discovery",
   workflow_signal_research: "Workflow Signal Research",
