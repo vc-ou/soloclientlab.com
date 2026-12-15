@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>求职投递助手 · 机构合作试点 | SoloClientLab</title>
+  <meta name="description" content="给求职辅导机构、高校就业指导中心、简历工作室和职业规划师的合作试点说明：一个本地存储、零上传的求职投递记录与话术工具。">
+  <link rel="canonical" href="https://soloclientlab.com/partners/jobapply/index.html">
+  <meta property="og:title" content="求职投递助手 · 机构合作试点">
+  <meta property="og:description" content="一个本地存储、零上传的求职投递记录与话术工具，寻找小范围试点合作。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://soloclientlab.com/partners/jobapply/index.html">
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #ffffff;
+      --ink: #181a1f;
+      --text: #30343b;
+      --muted: #666c76;
+      --line: #dedbd2;
+      --primary: #2156f3;
+      --primary-dark: #1743c7;
+      --primary-soft: #e8eeff;
+      --accent: #ffb84d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+    .brand span.mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 15px; }
+    .hero { padding: 56px 0 34px; }
+    .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+    h1 { margin: 0; color: var(--ink); font-size: clamp(32px, 5.2vw, 48px); line-height: 1.14; letter-spacing: -.02em; }
+    .lede { margin: 20px 0 0; max-width: 680px; font-size: 19px; line-height: 1.65; color: var(--text); }
+    .notice { margin-top: 26px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-block; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; }
+    .button.primary { background: var(--primary); color: #fff; }
+    .button.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    section { padding: 34px 0; }
+    h2 { margin: 0 0 18px; color: var(--ink); font-size: 24px; line-height: 1.3; letter-spacing: -.01em; }
+    p { margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .card h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.35; }
+    .card p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.65; }
+    .steps { margin: 0; padding-left: 22px; }
+    .steps li { margin-bottom: 10px; }
+    .facts { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; }
+    .facts th, .facts td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+    .facts th { width: 32%; color: var(--muted); font-weight: 600; background: var(--surface); }
+    .closing { margin-top: 8px; padding: 26px; border-radius: 18px; background: var(--primary-soft); border: 1px solid #c8d5ff; }
+    .closing h2 { margin-bottom: 10px; }
+    .closing p { margin-bottom: 0; }
+    .small { color: var(--muted); font-size: 14px; }
+    footer { padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--muted); }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .facts th { width: 40%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="https://soloclientlab.com">
+        <span class="mark">S</span>
+        <span>SoloClientLab</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">合作试点 · 求职投递助手</p>
+      <h1>给求职辅导团队的<br>投递记录与话术工具</h1>
+      <p class="lede">一个在浏览器里跑的小工具：帮求职者把岗位、投递话术和进展放在一处。数据只存在自己的浏览器里，不上传。</p>
+      <div class="notice">现在找少量机构做小范围试点。先看演示材料，合适再谈试点；我们不要求先承诺购买。</div>
+      <div class="cta-row">
+        <a class="button primary" href="mailto:soloclientlab.com@gmail.com?subject=%E6%B1%82%E8%81%8C%E6%8A%95%E9%80%92%E5%8A%A9%E6%89%8B%20%C2%B7%20%E6%9C%BA%E6%9E%84%E8%AF%95%E7%82%B9">发邮件了解试点</a>
+        <a class="button ghost" href="https://soloclientlab.com">回到 SoloClientLab</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>它解决哪一步</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>投递不再靠记忆</h3>
+          <p>刷岗位时顺手记录岗位与状态，不用在表格、聊天记录和浏览器标签之间来回找。</p>
+        </div>
+        <div class="card">
+          <h3>话术不用每次从零写</h3>
+          <p>按具体岗位的 JD 组织投递话术，减少复制 JD、与 AI 来回改写的重复动作。</p>
+        </div>
+        <div class="card">
+          <h3>本地存储，零上传</h3>
+          <p>Chrome / Edge MV3 插件；数据存在本机浏览器，不上传云端，权限只有 storage 与 sidePanel，不碰 cookie。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>为什么找机构</h2>
+      <p>对非技术求职者来说，安装浏览器插件本身就是一道门槛。机构能把学员/客户带到“装好、用起来”这一步，也能把真实使用中卡住的地方反馈回来——这比我们自己猜更有用。</p>
+      <p>我们在验证的只有一件事：有没有人真的愿意为它付钱。所以这一轮只找小范围试点，不铺量、不承诺效果。</p>
+    </section>
+
+    <section>
+      <h2>现在的状态</h2>
+      <table class="facts">
+        <tr><th>是什么</th><td>求职投递助手：Chrome / Edge 插件，针对 Boss 直聘投递场景，做岗位记录、投递话术与进度跟踪。</td></tr>
+        <tr><th>数据在哪</th><td>本地浏览器存储，零上传；不上传简历，不接云端 AI。</td></tr>
+        <tr><th>做到哪一步</th><td>功能已完成，正在验证付费意愿；尚未在浏览器商店公开上架。</td></tr>
+        <tr><th>不承诺什么</th><td>不承诺提高回复率、拿到 offer 或任何结果；只承诺把记录、话术和进度这类重复动作变省事。</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>试点大概怎么走</h2>
+      <ol class="steps">
+        <li>你回一封邮件，我发 3 分钟演示材料与安装说明。</li>
+        <li>你觉得适合，再定一批学员/客户的小范围试用；具体人数与方式可以聊。</li>
+        <li>试用后你只回答两件事：他们用不用、愿不愿意继续用/付费。不合适就停。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="closing">
+        <h2>想聊，或者想转给对的人</h2>
+        <p>发邮件到 <a href="mailto:soloclientlab.com@gmail.com?subject=%E6%B1%82%E8%81%8C%E6%8A%95%E9%80%92%E5%8A%A9%E6%89%8B%20%C2%B7%20%E6%9C%BA%E6%9E%84%E8%AF%95%E7%82%B9">soloclientlab.com@gmail.com</a>，标题写「机构试点」即可。如果这件事不归你负责，麻烦转给负责就业/学员服务的人。</p>
+        <p class="small" style="margin-top:14px;">不想再收到这类邮件，直接回复「退订」，我们会从名单里移除。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>一个人做的小生意 · SoloClientLab.com · 本页只用于机构合作试点说明。</p>
+    </div>
+  </footer>
+</body>
+</html>
