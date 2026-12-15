@@ -193,91 +193,180 @@
 (function () {
   "use strict";
 
-  // 唯一数据源：T-20261216-001-R-A01-VERIFIED_STATES-v2-7states.json（7 州，原样内联，数字未改）
-  // 未列出的州一律走兜底文案，不出现任何天数。
+  // 唯一数据源（V1.6）：T-20261216-002-产品经理-VERIFIED_STATES-v2.1-7states.json，原样内联，逐字段不改。
+  // 未列出的 43 州 + DC 一律走兜底文案，不出现任何天数。
   var VERIFIED_STATES = {
-    "AZ": {
-      name: "Arizona",
-      deadline_days: 14,
-      citation: "A.R.S. § 33-1321(D)",
-      url: "https://www.azleg.gov/ars/33/01321.htm",
-      trigger: "termination of the tenancy and delivery of possession and demand by the tenant",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T16:52+08:00",
-      note: "Within fourteen days, excluding Saturdays, Sundays or other legal holidays"
-    },
-    "MN": {
-      name: "Minnesota",
-      deadline_days: 21,
-      citation: "Minn. Stat. § 504B.178, subd. 3(a)",
-      url: "https://www.revisor.mn.gov/statutes/cite/504B.178",
-      trigger: "termination of the tenancy",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T16:52+08:00",
-      note: "within three weeks; five-day rule in subd. 3(a)(2) applies only when the tenant leaves due to legal condemnation of the dwelling"
-    },
-    "KS": {
-      name: "Kansas",
-      deadline_days: 30,
-      citation: "K.S.A. 58-2550(b)",
-      url: "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
-      trigger: "termination of the tenancy, delivery of possession and demand by the tenant",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T16:53+08:00",
-      note: "outer limit: in no event to exceed 30 days; also within 14 days after the landlord's determination of the amount of expenses/damages/charges"
-    },
-    "DE": {
-      name: "Delaware",
-      deadline_days: 20,
-      citation: "25 Del. C. § 5514(e)",
-      url: "https://delcode.delaware.gov/title25/c055/index.html#5514",
-      trigger: "expiration or termination of the rental agreement",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T16:53+08:00",
-      note: "applies if the landlord is not entitled to all or any portion of the security deposit"
-    },
-    "ND": {
-      name: "North Dakota",
-      deadline_days: 30,
-      citation: "N.D.C.C. § 47-16-07.1(3)",
-      url: "https://ndlegis.gov/cencode/t47c16.pdf",
-      trigger: "termination of the lease and delivery of possession by the lessee",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T16:55+08:00",
-      note: "written notice + itemization delivered or mailed within thirty days"
-    },
-    "CA": {
-      name: "California",
-      deadline_days: 21,
-      citation: "Cal. Civ. Code § 1950.5(h)(1)",
-      url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
-      trigger: "after the tenant has vacated the premises",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T17:06+08:00",
-      note: "21 calendar days; not earlier than notice to terminate under Section 1946/1946.1 or Section 1161 CCP; or not earlier than 60 days before fixed-term lease expiration. 1-1 (CA) said 30 days in his post, statute says 21."
-    },
-    "FL": {
-      name: "Florida",
-      deadline_days: 15,
-      citation: "Fla. Stat. § 83.49(3)(a)",
-      url: "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
-      trigger: "termination of the rental agreement",
-      verified_by: "研究专员（A01）",
-      verified_at: "2026-12-15T17:07+08:00",
-      note: "15 days if landlord does not intend to impose a claim; 30 days if landlord intends to impose a claim (written notice by certified mail); tenant has 15 days after receipt of notice to object in writing."
+  "AZ": {
+    "name": "Arizona",
+    "deadline_days": 14,
+    "citation": "A.R.S. § 33-1321(D)",
+    "url": "https://www.azleg.gov/ars/33/01321.htm",
+    "trigger": "termination of the tenancy and delivery of possession and demand by the tenant",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:52+08:00",
+    "note": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays"
+  },
+  "MN": {
+    "name": "Minnesota",
+    "deadline_days": 21,
+    "citation": "Minn. Stat. § 504B.178, subd. 3(a)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
+    "trigger": "termination of the tenancy",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:52+08:00",
+    "note": "within three weeks; five-day rule in subd. 3(a)(2) applies only when the tenant leaves due to legal condemnation of the dwelling"
+  },
+  "KS": {
+    "name": "Kansas",
+    "deadline_days": 30,
+    "citation": "K.S.A. 58-2550(b)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "trigger": "termination of the tenancy, delivery of possession and demand by the tenant",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:53+08:00",
+    "note": "outer limit: in no event to exceed 30 days; also within 14 days after the landlord's determination of the amount of expenses/damages/charges"
+  },
+  "DE": {
+    "name": "Delaware",
+    "deadline_days": 20,
+    "citation": "25 Del. C. § 5514(e)",
+    "url": "https://delcode.delaware.gov/title25/c055/index.html#5514",
+    "trigger": "expiration or termination of the rental agreement",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:53+08:00",
+    "note": "applies if the landlord is not entitled to all or any portion of the security deposit"
+  },
+  "ND": {
+    "name": "North Dakota",
+    "deadline_days": 30,
+    "citation": "N.D.C.C. § 47-16-07.1(3)",
+    "url": "https://ndlegis.gov/cencode/t47c16.pdf",
+    "trigger": "termination of the lease and delivery of possession by the lessee",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:55+08:00",
+    "note": "written notice + itemization delivered or mailed within thirty days"
+  },
+  "CA": {
+    "name": "California",
+    "deadline_days": 21,
+    "citation": "Cal. Civ. Code § 1950.5(h)(1)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "trigger": "after the tenant has vacated the premises",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T17:06+08:00",
+    "note": "21 calendar days; not earlier than notice to terminate under Section 1946/1946.1 or Section 1161 CCP; or not earlier than 60 days before fixed-term lease expiration. 1-1 (CA) said 30 days in his post, statute says 21."
+  },
+  "FL": {
+    "name": "Florida",
+    "deadline_days": null,
+    "citation": "Fla. Stat. § 83.49(3)(a)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
+    "trigger": "termination of the rental agreement",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T17:07+08:00",
+    "note": "15 days if landlord does not intend to impose a claim; 30 days if landlord intends to impose a claim (written notice by certified mail); tenant has 15 days after receipt of notice to object in writing.",
+    "deadline_branches": [
+      {
+        "label": "If the landlord does not intend to impose a claim on the security deposit",
+        "days": 15,
+        "text": "the landlord must return the security deposit, together with interest if otherwise required, within 15 days after the termination of the rental agreement."
+      },
+      {
+        "label": "If the landlord intends to impose a claim on the deposit",
+        "days": 30,
+        "text": "the landlord must, within 30 days after the termination of the rental agreement, provide the tenant written notice by certified mail to the tenant’s last known mailing address or by e-mail in accordance with s. 83.505 of his or her intention to impose a claim on the deposit and the reason for imposing the claim."
+      }
+    ],
+    "tenant_objection": {
+      "label": "If the landlord sends that notice",
+      "days": 15,
+      "citation": "Fla. Stat. § 83.49(3)(b)",
+      "text": "Unless the tenant objects to the imposition of the landlord’s claim or the amount thereof within 15 days after receipt of the landlord’s notice of intention to impose a claim, the landlord may then deduct the amount of his or her claim and shall remit the balance of the deposit to the tenant within 30 days after the date of the notice of intention to impose a claim for damages."
     }
-  };
+  }
+};
 
-  // 两分支州（A00 裁定：不压单值）——两个数字都来自 FL 的 deadline_days 与 note，各带同一 citation + 链接
-  var STATE_BRANCHES = {
-    "FL": [
-      { when: "If the landlord does not intend to impose a claim on the deposit", days: 15, text: "return the deposit within 15 days after the termination of the rental agreement" },
-      { when: "If the landlord intends to impose a claim on the deposit", days: 30, text: "written notice by certified mail within 30 days after the termination of the rental agreement; the tenant has 15 days after receipt of the notice to object in writing" }
-    ]
-  };
-
-  // 通知要求已核数据：空对象 → 全州（含 7 个已核时限的州）统一兜底句；A01 补核、A00 通知后再填
-  var NOTICE_VERIFIED_STATES = {};
+  // 唯一数据源（V1.6r2）：T-20261216-003-产品经理-NOTICE_VERIFIED_STATES-v1-7states.json，原样内联。
+  var NOTICE_VERIFIED_STATES = {
+  "AZ": {
+    "name": "Arizona",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Make a demand for the return of the security deposit after termination of the tenancy and delivery of possession.",
+    "citation": "A.R.S. § 33-1321(D)",
+    "url": "https://www.azleg.gov/ars/33/01321.htm",
+    "quote": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays, after termination of the tenancy and delivery of possession and demand by the tenant the landlord shall provide the tenant an itemized list of all deductions together with the amount due and payable to the tenant, if any.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "MN": {
+    "name": "Minnesota",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Give the landlord the tenant's mailing address or delivery instructions.",
+    "citation": "Minn. Stat. § 504B.178, subd. 3(a)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
+    "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building or dwelling in which the tenant lives for reasons not due to willful, malicious, or irresponsible conduct of the tenant, and after receipt of the tenant's mailing address or delivery instructions, return the deposit to the tenant, with interest thereon as provided in subdivision 2, or furnish to the tenant a written statement showing the specific reason for the withholding of the deposit or any portion thereof.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "KS": {
+    "name": "Kansas",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "K.S.A. 58-2550(b)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "quote": "If the tenant does not make such demand within 30 days after termination of the tenancy, the landlord shall mail that portion of the security deposit due the tenant to the tenant's last known address.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "DE": {
+    "name": "Delaware",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Provide the landlord a forwarding address in writing at or prior to the termination of the rental agreement.",
+    "citation": "25 Del. C. § 5514(h)",
+    "url": "https://delcode.delaware.gov/title25/c055/index.html#5514",
+    "quote": "All communications and notices, including the return of any security deposit under this section, shall be directed to the landlord at the address specified in the rental agreement and to the tenant at an address specified in the rental agreement or to a forwarding address, if provided in writing by the tenant at or prior to the termination of the rental agreement. Failure by the tenant to provide such address shall relieve the landlord of landlord’s responsibility to give notice herein and landlord’s liability for double the amount of the security deposit as provided herein, but the landlord shall continue to be liable to the tenant for any unused portion of the security deposit; provided, that the tenant shall make a claim in writing to the landlord within 1 year from the termination or expiration of the rental agreement.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "ND": {
+    "name": "North Dakota",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "N.D.C.C. § 47-16-07.1(3)",
+    "url": "https://ndlegis.gov/cencode/t47c16.pdf",
+    "quote": "Such itemization together with the amount due must be delivered or mailed to the lessee at the last address furnished lessor, along with a written notice within thirty days after termination of the lease and delivery of possession by the lessee.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "CA": {
+    "name": "California",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "Cal. Civ. Code § 1950.5(h)(2)(6)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "quote": "Any mailings to the tenant pursuant to this subdivision shall be sent to the address provided by the tenant. If the tenant does not provide an address, mailings pursuant to this subdivision shall be sent to the unit that has been vacated.",
+    "verified_at": "2026-12-15T17:13+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "FL": {
+    "name": "Florida",
+    "notice_required": true,
+    "notice_days": 7,
+    "what_tenant_must_do": "Give the landlord at least 7 days' written notice by certified mail or personal delivery before vacating or abandoning the premises, including the address where the tenant may be reached (tenant vacating before the end of the lease term, or in a week-to-week, month-to-month, quarter-to-quarter, or year-to-year tenancy, unless a written rental agreement provides otherwise).",
+    "citation": "Fla. Stat. § 83.49(5)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
+    "quote": "Except when otherwise provided by the terms of a written rental agreement, any tenant who vacates or abandons the premises before the expiration of the term specified in the rental agreement, or any tenant who vacates or abandons premises which are the subject of a tenancy from week to week, month to month, quarter to quarter, or year to year, must give at least 7 days’ written notice by certified mail or personal delivery to the landlord before vacating or abandoning the premises, which notice must include the address where the tenant may be reached. Failure to give such notice relieves the landlord of the notice requirement of paragraph (3)(a) but does not waive any right the tenant may have to the security deposit or any part of it.",
+    "verified_at": "2026-12-15T17:13+08:00",
+    "verified_by": "研究专员（A01）",
+    "note": "Failure to give such notice relieves the landlord of the notice requirement of paragraph (3)(a) but does not waive any right the tenant may have to the security deposit or any part of it."
+  }
+};
 
   var STATE_NAMES = [
     ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],
@@ -379,15 +468,6 @@
 
   function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function addDays(d, n) { var x = startOfDay(d); x.setDate(x.getDate() + n); return x; }
-  function addWeekdays(d, n) {
-    var x = startOfDay(d), left = n;
-    while (left > 0) {
-      x.setDate(x.getDate() + 1);
-      var day = x.getDay();
-      if (day !== 0 && day !== 6) left -= 1;
-    }
-    return x;
-  }
   function fmtDate(d) {
     var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return m[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
@@ -414,32 +494,52 @@
     return "$" + s + (cents ? "." + String(cents).padStart(2, "0") : "");
   }
 
+  function linkA(url) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.textContent = "link";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function singleDeadlineText(s) {
+    // trigger 以 "after " 开头时用 after（并把 trigger 自带的 after 去掉，避免 after after）；其余用 from
+    var prep = /^after\s/.test(s.trigger) ? "after" : "from";
+    var trig = s.trigger.replace(/^after\s+/, "");
+    return "State deadline: " + s.deadline_days + " days " + prep + " " + trig + " — cite: " + s.citation + " ";
+  }
+
+  // 时间线/信里用的纯文本州法段（单值 6 州）
+  function singleDeadlinePlain(s) {
+    var prep = /^after\s/.test(s.trigger) ? "after" : "from";
+    var trig = s.trigger.replace(/^after\s+/, "");
+    return "State deadline: " + s.deadline_days + " days " + prep + " " + trig + " — cite: " + s.citation + " (" + s.url + ").";
+  }
+
   // ---------- State table (verified states only) ----------
   (function renderStateTable() {
     var tbody = document.getElementById("stateTbody");
     Object.keys(VERIFIED_STATES).forEach(function (code) {
       var s = VERIFIED_STATES[code];
+      var n = NOTICE_VERIFIED_STATES[code];
       var tr = document.createElement("tr");
-      var br = STATE_BRANCHES[code];
-      var deadlineText = br
-        ? "Two branches: " + s.deadline_days + " days if no claim is intended; 30 days if a claim is intended (written notice by certified mail)"
-        : String(s.deadline_days) + " days from " + s.trigger;
-      var cells = [
-        s.name + " (" + code + ")",
-        deadlineText,
-        "Not checked yet",
-        s.citation,
-        "2026-12-15 " + String(s.verified_at).slice(11, 16) + " UTC+8 (A01)"
-      ];
+      var deadlineCell = s.deadline_branches
+        ? "15 / 30"
+        : String(s.deadline_days) + " days";
+      var noticeCell = n
+        ? (n.notice_required ? "Checked — tenant action required" : "Checked — no tenant notice requirement found")
+        : "Not checked yet";
+      var checkedText = "2026-12-15 " + String(s.verified_at).slice(11, 16) + " UTC+8 (A01)";
+      var cells = [s.name + " (" + code + ")", deadlineCell, noticeCell, "", checkedText];
       cells.forEach(function (text, i) {
         var td = document.createElement("td");
         if (i === 3) {
-          var a = document.createElement("a");
-          a.href = s.url;
-          a.textContent = s.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          td.appendChild(a);
+          td.appendChild(document.createTextNode(s.citation + " "));
+          td.appendChild(linkA(s.url));
+          if (s.tenant_objection && s.tenant_objection.citation) {
+            td.appendChild(document.createTextNode(" ; objection: " + s.tenant_objection.citation));
+          }
         } else {
           td.textContent = text;
         }
@@ -447,65 +547,86 @@
       });
       tbody.appendChild(tr);
     });
+    var covered = Object.keys(VERIFIED_STATES).length;
+    var rest = 50 - covered;
+    var note = document.getElementById("fallbackNote");
+    note.textContent = "All other states (" + rest + " states + DC): not checked against the official statute yet — no days are shown. Contact your local legal aid office before relying on a deadline.";
   })();
 
-  // ---------- Step 2: state law lines ----------
-  function renderStateLaw() {
-    var code = stateSel.value;
-    lawDeadline.innerHTML = "";
-    lawNotice.innerHTML = "";
-    if (!code) { step2.classList.add("hidden"); return; }
-    step2.classList.remove("hidden");
-
+  // ---------- Step 2 renderers ----------
+  function fillDeadline(container, code, received) {
+    container.innerHTML = "";
     var s = VERIFIED_STATES[code];
-    var received = parseDateInput(receivedInput.value);
-
-    if (s) {
-      var br = STATE_BRANCHES[code];
-      if (br) {
-        var ul = document.createElement("ul");
-        br.forEach(function (b) {
-          var li = document.createElement("li");
-          li.appendChild(document.createTextNode("State deadline — " + b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + " — cite: " + s.citation + " "));
-          var a = document.createElement("a");
-          a.href = s.url; a.textContent = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        lawDeadline.appendChild(ul);
-      } else {
-        var p = document.createElement("p");
-        p.appendChild(document.createTextNode("State deadline: " + s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " "));
-        var a2 = document.createElement("a");
-        a2.href = s.url; a2.textContent = s.url; a2.target = "_blank"; a2.rel = "noopener noreferrer";
-        p.appendChild(a2);
-        lawDeadline.appendChild(p);
-
-        if (code === "AZ") {
-          var note = document.createElement("p");
-          note.className = "muted";
-          note.textContent = "Arizona's statute counts days excluding Saturdays, Sundays and legal holidays.";
-          lawDeadline.appendChild(note);
-        }
-        if (received) {
-          // Arizona's own text excludes Saturdays, Sundays and legal holidays; we only skip weekends here.
-          var computed = (code === "AZ") ? addWeekdays(received, s.deadline_days) : addDays(received, s.deadline_days);
-          var c = document.createElement("p");
-          c.className = "muted";
-          c.textContent = "If the clock started on " + fmtDate(received) + " (the date you entered): " + fmtDate(computed) + (code === "AZ" ? " (weekends skipped; legal holidays not counted here)." : " (calendar days).") + " Check the clock-start wording above — it may not be the date the list arrived.";
-          lawDeadline.appendChild(c);
-        }
-      }
-    } else {
+    if (!s) {
       var f = document.createElement("p");
       f.textContent = DEADLINE_FALLBACK;
-      lawDeadline.appendChild(f);
+      container.appendChild(f);
+      return;
     }
+    if (s.deadline_branches) {
+      var intro = document.createElement("p");
+      intro.textContent = "State deadline: two deadlines under Fla. Stat. § 83.49(3)(a) — it depends on whether the landlord intends to impose a claim on the deposit:";
+      container.appendChild(intro);
+      var ul = document.createElement("ul");
+      s.deadline_branches.forEach(function (b) {
+        var li = document.createElement("li");
+        li.appendChild(document.createTextNode(b.label + ": " + b.text + " — cite: " + s.citation + " ("));
+        li.appendChild(linkA(s.url));
+        li.appendChild(document.createTextNode(")"));
+        ul.appendChild(li);
+      });
+      if (s.tenant_objection) {
+        var li2 = document.createElement("li");
+        li2.appendChild(document.createTextNode(s.tenant_objection.label + ": " + s.tenant_objection.text + " — cite: " + s.tenant_objection.citation + " ("));
+        li2.appendChild(linkA(s.url));
+        li2.appendChild(document.createTextNode(")"));
+        ul.appendChild(li2);
+      }
+      container.appendChild(ul);
+      // FL 不出单一推算日期
+      return;
+    }
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(singleDeadlineText(s) + "("));
+    p.appendChild(linkA(s.url));
+    p.appendChild(document.createTextNode(")"));
+    container.appendChild(p);
+    if (received) {
+      var computed = addDays(received, s.deadline_days);
+      var c = document.createElement("p");
+      c.className = "muted";
+      c.textContent = "If the clock started on " + fmtDate(received) + " (the date you entered): about " + fmtDate(computed) + " (rough estimate, calendar days). Check the trigger wording above — the clock may start on a different date.";
+      container.appendChild(c);
+    }
+  }
 
+  function fillNotice(container, code) {
+    container.innerHTML = "";
     var n = NOTICE_VERIFIED_STATES[code];
-    var np = document.createElement("p");
-    np.textContent = n ? n.text : NOTICE_FALLBACK;
-    lawNotice.appendChild(np);
+    if (!n) {
+      var f = document.createElement("p");
+      f.textContent = NOTICE_FALLBACK;
+      container.appendChild(f);
+      return;
+    }
+    var p = document.createElement("p");
+    if (n.notice_required) {
+      p.appendChild(document.createTextNode("Notice requirement: " + n.what_tenant_must_do + " — cite: " + n.citation + " ("));
+    } else {
+      p.appendChild(document.createTextNode("Notice requirement: no tenant notice requirement found in the statute section checked — cite: " + n.citation + " ("));
+    }
+    p.appendChild(linkA(n.url));
+    p.appendChild(document.createTextNode(")"));
+    container.appendChild(p);
+  }
+
+  function renderStateLaw() {
+    var code = stateSel.value;
+    if (!code) { step2.classList.add("hidden"); return; }
+    step2.classList.remove("hidden");
+    var received = parseDateInput(receivedInput.value);
+    fillDeadline(lawDeadline, code, received);
+    fillNotice(lawNotice, code);
   }
 
   // ---------- Step 3: rows ----------
@@ -673,13 +794,12 @@
   function stateParagraph(code) {
     var s = VERIFIED_STATES[code];
     if (!s) return null;
-    var br = STATE_BRANCHES[code];
-    if (br) {
+    if (s.deadline_branches) {
       var parts = [];
-      br.forEach(function (b) { parts.push("- " + b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + "."); });
-      return "State deposit deadline — " + s.citation + " (" + s.url + "):\n" + parts.join("\n");
+      s.deadline_branches.forEach(function (b) { parts.push(b.label + ": " + b.text); });
+      return "Under Fla. Stat. § 83.49(3)(a) (" + s.url + "): " + parts.join(" ");
     }
-    return "State deposit deadline: " + s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " (" + s.url + ").";
+    return singleDeadlinePlain(s);
   }
 
   function buildLetters(data) {
@@ -776,25 +896,37 @@
       w.textContent = "State deadline (" + s.name + ") — checked against the official statute";
       li.appendChild(w);
       li.appendChild(document.createElement("br"));
-      var br = STATE_BRANCHES[data.stateCode];
-      if (br) {
-        br.forEach(function (b) {
-          li.appendChild(document.createTextNode(b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + ". "));
-          li.appendChild(document.createElement("br"));
+      if (s.deadline_branches) {
+        var intro = document.createElement("div");
+        intro.textContent = "State deadline: two deadlines under Fla. Stat. § 83.49(3)(a) — it depends on whether the landlord intends to impose a claim on the deposit:";
+        li.appendChild(intro);
+        var ul = document.createElement("ul");
+        s.deadline_branches.forEach(function (b) {
+          var bli = document.createElement("li");
+          bli.appendChild(document.createTextNode(b.label + ": " + b.text + " — cite: " + s.citation + " ("));
+          bli.appendChild(linkA(s.url));
+          bli.appendChild(document.createTextNode(")"));
+          ul.appendChild(bli);
         });
-        li.appendChild(document.createTextNode("Cite: " + s.citation + " "));
+        if (s.tenant_objection) {
+          var oli = document.createElement("li");
+          oli.appendChild(document.createTextNode(s.tenant_objection.label + ": " + s.tenant_objection.text + " — cite: " + s.tenant_objection.citation + " ("));
+          oli.appendChild(linkA(s.url));
+          oli.appendChild(document.createTextNode(")"));
+          ul.appendChild(oli);
+        }
+        li.appendChild(ul);
       } else {
-        li.appendChild(document.createTextNode(s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " "));
-      }
-      var a = document.createElement("a");
-      a.href = s.url; a.textContent = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      li.appendChild(a);
-      if (data.received) {
-        var computed = (data.stateCode === "AZ") ? addWeekdays(data.received, s.deadline_days) : addDays(data.received, s.deadline_days);
-        var div = document.createElement("div");
-        div.className = "muted";
-        div.textContent = "If the clock started on " + fmtDate(data.received) + " (the date you entered): " + fmtDate(computed) + (data.stateCode === "AZ" ? " (weekends skipped; legal holidays not counted here)." : " (calendar days).") + " Check the clock-start wording — it may not be the date the list arrived.";
-        li.appendChild(div);
+        li.appendChild(document.createTextNode(singleDeadlineText(s) + "("));
+        li.appendChild(linkA(s.url));
+        li.appendChild(document.createTextNode(")"));
+        if (data.received) {
+          var computed = addDays(data.received, s.deadline_days);
+          var div = document.createElement("div");
+          div.className = "muted";
+          div.textContent = "If the clock started on " + fmtDate(data.received) + " (the date you entered): about " + fmtDate(computed) + " (rough estimate, calendar days). Check the trigger wording above — the clock may start on a different date.";
+          li.appendChild(div);
+        }
       }
       timelineEl.appendChild(li);
     } else {
