@@ -103,33 +103,33 @@ export const waitlistProjects = {
   },
   "security-deposit-demand-letter": {
     slug: "security-deposit-demand-letter",
-    name: "Deposit Dispute Letter Builder",
-    headline: "Deposit Dispute Letter Builder: updates and access",
+    name: "Deposit Rule Checker and Line-by-Line Rebuttal",
+    headline: "Deposit Rule Checker and Rebuttal: updates and access",
     subtitle:
-      "Tell me your state, the amount the landlord kept, and where you are stuck. Leave your email if you want to hear when the builder adds verified state deposit deadlines.",
+      "Tell me your state, the amount the landlord kept, and where you are stuck. Leave your email if you want to hear when the checker adds verified state deposit deadlines and notice rules.",
     fitItems: [
       {
         title: "The deduction list is still sitting there",
         body: "You disagree with the charges but have not sent a written response yet."
       },
       {
-        title: "You want the dates in one place",
-        body: "Which date matters, what to send next, and when."
+        title: "You are not sure what your state requires",
+        body: "Whether a deposit deadline or notice rule has been checked against the official statute, and what to do about it."
       },
       {
         title: "You would rather send it yourself",
-        body: "You want a letter you can sign and mail without hiring anyone."
+        body: "You want a rebuttal and a next-step list you can act on without hiring anyone."
       }
     ],
     outcomeItems: [
-      "List each deduction you are disputing",
-      "Generate a line-by-line dispute letter",
-      "Get a follow-up letter for your reply-by date",
-      "Read a dated timeline for your next steps",
-      "Work through an evidence checklist before mailing"
+      "See whether your state's deposit deadline or notice rule has been checked against the official statute",
+      "Dispute each deduction line by line",
+      "Work through an evidence checklist before mailing",
+      "Get a next-step list: mail it yourself, legal aid, small claims court",
+      "Copy or download a dispute letter and follow-up letter as byproducts"
     ],
     whoThisIsFor:
-      "US renters who moved out, disagree with a landlord's deposit deductions, and want a written dispute letter to mail themselves."
+      "US renters who moved out, disagree with a landlord's deposit deductions, and want to check the rule and answer each charge themselves."
   }
 } as const;
 

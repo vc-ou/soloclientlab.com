@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deposit Dispute Letter Builder — free one-page tool | SoloClientLab</title>
-<meta name="description" content="Turn your landlord's deduction list into a dispute letter you can sign and mail today, with a follow-up letter, a dated timeline and an evidence checklist. Runs in your browser.">
+<title>Deposit Rule Checker: Check Your State's Rule, Dispute Each Charge | SoloClientLab</title>
+<meta name="description" content="Check whether your state's deposit deadline has been verified against the official statute, dispute each deduction line by line, and get a next-step list you do yourself. Runs in your browser.">
 <style>
   :root { --ink:#1a1a1a; --muted:#5a5a5a; --line:#d9d6cf; --bg:#faf8f4; --card:#ffffff; --accent:#1f5f4f; --accent-ink:#ffffff; --warn:#8a3b12; --ok:#1f5f4f; }
   * { box-sizing: border-box; }
@@ -13,35 +13,48 @@
   .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
   header.top { padding: 6px 0 10px; }
   .eyebrow { margin:0 0 6px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  h1 { font-size: 28px; line-height:1.2; margin: 0 0 8px; }
+  h1 { font-size: 27px; line-height:1.25; margin: 0 0 8px; }
   .sub { margin:0 0 10px; color:var(--muted); font-size:16px; }
-  .boundary { margin:0; padding:10px 12px; background:#fff3e6; border:1px solid #f0d2b0; border-radius:8px; font-size:14px; color:#5c3410; }
+  .boundary { margin:0 0 12px; padding:10px 12px; background:#fff3e6; border:1px solid #f0d2b0; border-radius:8px; font-size:14px; color:#5c3410; }
+  a.herobtn { display:inline-block; text-decoration:none; background:var(--accent); border:1px solid var(--accent); color:#fff; font-weight:600; padding:10px 14px; border-radius:8px; font-size:16px; }
   section.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:14px; }
   h2 { font-size:18px; margin:0 0 10px; }
   h3 { font-size:16px; margin:0 0 8px; }
   label.fld { display:block; margin-bottom:10px; font-size:14px; }
   label.fld > span { display:block; margin-bottom:4px; font-weight:600; }
-  input[type=text], input[type=number], input[type=date], select, textarea { width:100%; font:16px/1.4 inherit; padding:9px 10px; border:1px solid #bcb8ae; border-radius:8px; background:#fff; color:var(--ink); }
+  input[type=text], input[type=number], input[type=date], select { width:100%; font:16px/1.4 inherit; padding:9px 10px; border:1px solid #bcb8ae; border-radius:8px; background:#fff; color:var(--ink); }
   .hint { font-size:13px; color:var(--muted); margin:4px 0 0; }
   .row { border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; background:#fcfbf8; }
   .row .rowtop { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
   .row .rownum { font-size:13px; font-weight:600; color:var(--muted); }
   .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
   @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+  .rebuttal { margin-top:8px; padding:8px 10px; background:#eef4f1; border:1px solid #cfe0d8; border-radius:8px; font-size:14px; }
+  .rebuttal .rlabel { font-weight:600; display:block; color:var(--accent); }
+  .lawrow { padding:10px 0; border-top:1px solid var(--line); }
+  .lawrow:first-of-type { border-top:none; }
+  .lawrow h3 { margin-bottom:4px; }
+  .lawrow p { margin:4px 0; }
+  .lawrow ul { margin:4px 0; padding-left:20px; }
   button { font:16px/1.3 inherit; border-radius:8px; border:1px solid #bcb8ae; background:#fff; color:var(--ink); padding:9px 12px; cursor:pointer; }
   button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600; }
   button.linkbtn { border:none; background:none; color:var(--accent); padding:4px 0; text-decoration:underline; }
   button.remove { font-size:13px; padding:4px 8px; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .error { margin-top:10px; padding:10px 12px; border:1px solid #e0b48f; background:#fff1e6; color:var(--warn); border-radius:8px; font-size:14px; }
   .error a { color:var(--warn); }
   .out { margin-top:14px; }
   .out .block { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:12px; }
   .out .block .bhead { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
   pre.doc { white-space: pre-wrap; word-break: break-word; background:#fcfbf8; border:1px solid var(--line); border-radius:8px; padding:12px; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin:0; }
-  ol.timeline { padding-left: 20px; margin: 0; }
-  ol.timeline li { margin-bottom: 10px; }
-  ol.timeline .when { font-weight:600; display:block; }
+  ul.rebuttal-summary { list-style:none; padding:0; margin:0; }
+  ul.rebuttal-summary li { margin-bottom:8px; }
+  ol.nextsteps { list-style:none; padding:0; margin:0; }
+  ol.nextsteps li { margin-bottom:12px; }
+  ol.nextsteps .nswrap { display:flex; gap:8px; align-items:flex-start; }
+  ol.nextsteps input { margin-top:4px; width:18px; height:18px; flex:none; }
+  ol.nextsteps .nstitle { font-weight:600; }
+  ol.nextsteps .nsyou { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
   ul.checklist { list-style:none; padding:0; margin:0; }
   ul.checklist li { margin-bottom:8px; }
   ul.checklist label { display:flex; gap:8px; align-items:flex-start; font-size:15px; }
@@ -51,13 +64,16 @@
   table.states th { background:#f3f0ea; font-weight:600; }
   .tablewrap { overflow-x:auto; }
   .muted { color: var(--muted); }
+  ol.timeline { padding-left:20px; margin:0; }
+  ol.timeline li { margin-bottom:10px; }
   footer { margin-top:20px; font-size:13px; color:var(--muted); }
   footer p { margin: 6px 0; }
   .toast { font-size:13px; color:var(--ok); margin-left:6px; }
+  .hidden { display:none; }
   @media print {
     body { background:#fff; }
     .wrap { max-width: none; padding: 0; }
-    header.top .boundary, section.card, .actions, .error, footer .noprint, h2.stepscols, #stateLawCard .tablewrap { display: none !important; }
+    header.top .boundary, header.top .sub, header.top .eyebrow, header.top .herobtn, section.card, .actions, .error, footer .noprint, #blk-rebuttal, #blk-next, #stateTableWrap, .byhead { display: none !important; }
     .out .block { border:none; padding: 0 0 16px; break-inside: avoid-page; }
     .out .block .bhead button { display:none; }
     pre.doc { border:none; background:#fff; padding:0; font-size:12pt; }
@@ -69,13 +85,14 @@
 
   <header class="top">
     <p class="eyebrow">Free one-page tool</p>
-    <h1>Deposit Dispute Letter Builder</h1>
-    <p class="sub">Turn your landlord's deduction list into a dispute letter you can sign and mail today.</p>
+    <h1>Check your state's deposit rule. Dispute each charge line by line.</h1>
+    <p class="sub">Pick your state to see what has been checked against the official statute, then answer each deposit deduction from your landlord, one by one.</p>
     <p class="boundary">You mail it yourself. We don't mail, call, or file anything for you.</p>
+    <p><a class="herobtn" href="#step1">Check my state's rule</a></p>
   </header>
 
-  <section class="card" aria-labelledby="step1">
-    <h2 id="step1">Step 1 — Your state</h2>
+  <section class="card" id="step1" aria-labelledby="step1h">
+    <h2 id="step1h">Step 1 — Your state</h2>
     <label class="fld" for="state"><span>State</span>
       <select id="state">
         <option value="">Select your state</option>
@@ -89,66 +106,83 @@
         <input type="number" id="replydays" value="14" min="1" max="120" step="1" inputmode="numeric">
       </label>
     </div>
-    <p class="hint" id="replyhint">A deadline you set in your letter — not a legal deadline.</p>
+    <p class="hint">A deadline you set in your letter — not a legal deadline.</p>
   </section>
 
-  <section class="card" aria-labelledby="step2">
-    <h2 id="step2">Step 2 — What the landlord kept</h2>
+  <section class="card hidden" id="step2" aria-labelledby="step2h">
+    <h2 id="step2h">Step 2 — What your state's law says</h2>
+    <div class="lawrow">
+      <h3>Deposit deadline</h3>
+      <div id="lawDeadline"></div>
+    </div>
+    <div class="lawrow">
+      <h3>Notice requirement</h3>
+      <div id="lawNotice"></div>
+    </div>
+    <p class="hint">Checked against the official statute only where a citation is shown. Everything else is left blank on purpose.</p>
+    <div id="stateTableWrap" style="margin-top:12px">
+      <h3>States checked against the official statute</h3>
+      <div class="tablewrap">
+        <table class="states" id="stateTable">
+          <thead>
+            <tr><th>State</th><th>Deposit deadline</th><th>Notice requirement</th><th>Statute</th><th>Checked</th></tr>
+          </thead>
+          <tbody id="stateTbody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="fallbackNote">All other states: not checked against the official statute yet — no days are shown. Contact your local legal aid office before relying on a deadline.</p>
+    </div>
+  </section>
+
+  <section class="card" id="step3" aria-labelledby="step3h">
+    <h2 id="step3h">Step 3 — Dispute each deduction, line by line</h2>
     <div id="rows"></div>
     <button type="button" class="primary" id="addrow">+ Add another deduction</button>
-  </section>
 
-  <section class="card" aria-labelledby="buildh">
-    <h2 id="buildh">Build the letters</h2>
-    <p class="hint">Everything stays in your browser. Nothing you type is uploaded or saved.</p>
-    <div class="actions">
-      <button type="button" class="primary" id="build">Build my dispute letter</button>
-    </div>
-    <div id="error" class="error" role="alert" hidden></div>
-  </section>
-
-  <section class="out" id="outputs" aria-live="polite">
-    <div class="block" id="blk-letter">
-      <div class="bhead"><h2>Your dispute letter</h2><button type="button" class="linkbtn" data-copy="letter">Copy</button></div>
-      <pre class="doc" id="letterText"></pre>
-    </div>
-    <div class="block" id="blk-followup">
-      <div class="bhead"><h2>Follow-up letter</h2><button type="button" class="linkbtn" data-copy="followup">Copy</button></div>
-      <pre class="doc" id="followupText"></pre>
-    </div>
-    <div class="block" id="blk-timeline">
-      <h2>Your timeline</h2>
-      <ol class="timeline" id="timelineList"></ol>
-    </div>
-    <div class="block" id="blk-checklist">
-      <h2>Evidence checklist</h2>
+    <div style="margin-top:16px">
+      <h3>Evidence checklist</h3>
       <ul class="checklist" id="checklistList"></ul>
     </div>
-    <div class="actions">
-      <button type="button" id="copyAll">Copy</button>
-      <button type="button" id="downloadTxt">Download .txt</button>
-      <button type="button" id="printPdf">Print / Save as PDF</button>
-      <span class="toast" id="toast" role="status"></span>
+
+    <div style="margin-top:14px">
+      <div class="actions">
+        <button type="button" class="primary" id="build">Show my rebuttal and next steps</button>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
     </div>
   </section>
 
-  <section class="card" id="stateLawCard" aria-labelledby="statelaw">
-    <h2 id="statelaw">State deposit deadlines</h2>
-    <h3>Checked against the official statute (days shown only for these states)</h3>
-    <div class="tablewrap">
-      <table class="states" id="stateTable">
-        <thead>
-          <tr><th>State</th><th>Days</th><th>Clock starts when</th><th>Statute</th><th>Official text</th><th>Checked</th></tr>
-        </thead>
-        <tbody id="stateTbody"></tbody>
-      </table>
+  <section class="out hidden" id="outputs" aria-live="polite">
+    <div class="block" id="blk-rebuttal">
+      <h2>Your rebuttal</h2>
+      <ul class="rebuttal-summary" id="rebuttalSummary"></ul>
     </div>
-    <h3 style="margin-top:14px">Every other state — not checked yet (no days shown)</h3>
-    <p class="muted" id="fallbackNote">We haven't checked your state's deposit deadline against the official statute yet. The letter works without it — contact your local legal aid office before relying on a deadline.</p>
+
+    <div class="block" id="blk-next">
+      <h2>Step 4 — Your next steps</h2>
+      <ol class="nextsteps" id="nextStepsList"></ol>
+    </div>
+
+    <div class="block" id="byproducts">
+      <h2 class="byhead">Byproducts — copy, download or print</h2>
+      <div class="bhead"><h3>Your dispute letter</h3><button type="button" class="linkbtn" data-copy="letter">Copy</button></div>
+      <pre class="doc" id="letterText"></pre>
+      <div class="bhead" style="margin-top:14px"><h3>Follow-up letter</h3><button type="button" class="linkbtn" data-copy="followup">Copy</button></div>
+      <pre class="doc" id="followupText"></pre>
+      <h3 style="margin-top:14px">Your timeline</h3>
+      <ol class="timeline" id="timelineList"></ol>
+      <div class="actions">
+        <button type="button" id="copyAll">Copy</button>
+        <button type="button" id="downloadTxt">Download .txt</button>
+        <button type="button" id="printPdf">Print / Save as PDF</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+    </div>
   </section>
 
   <footer>
     <p>You mail it yourself. We don't mail, call, or file anything for you.</p>
+    <p>We don't call your landlord or follow up for you. You send everything yourself.</p>
     <p>General information and a template, not legal advice. No outcome is guaranteed.</p>
     <p>Everything stays in your browser. Nothing you type is uploaded or saved.</p>
     <p class="noprint">Questions or something broken? <a href="mailto:soloclientlab.com@gmail.com">soloclientlab.com@gmail.com</a></p>
@@ -159,7 +193,7 @@
 (function () {
   "use strict";
 
-  // 只放 A01 核到官方条文原文的州（T-20261216-001-R-A01-VERIFIED_STATES.json，原样内联，y 数字未改）
+  // 唯一数据源：T-20261216-001-R-A01-VERIFIED_STATES-v2-7states.json（7 州，原样内联，数字未改）
   // 未列出的州一律走兜底文案，不出现任何天数。
   var VERIFIED_STATES = {
     "AZ": {
@@ -211,8 +245,39 @@
       verified_by: "研究专员（A01）",
       verified_at: "2026-12-15T16:55+08:00",
       note: "written notice + itemization delivered or mailed within thirty days"
+    },
+    "CA": {
+      name: "California",
+      deadline_days: 21,
+      citation: "Cal. Civ. Code § 1950.5(h)(1)",
+      url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+      trigger: "after the tenant has vacated the premises",
+      verified_by: "研究专员（A01）",
+      verified_at: "2026-12-15T17:06+08:00",
+      note: "21 calendar days; not earlier than notice to terminate under Section 1946/1946.1 or Section 1161 CCP; or not earlier than 60 days before fixed-term lease expiration. 1-1 (CA) said 30 days in his post, statute says 21."
+    },
+    "FL": {
+      name: "Florida",
+      deadline_days: 15,
+      citation: "Fla. Stat. § 83.49(3)(a)",
+      url: "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
+      trigger: "termination of the rental agreement",
+      verified_by: "研究专员（A01）",
+      verified_at: "2026-12-15T17:07+08:00",
+      note: "15 days if landlord does not intend to impose a claim; 30 days if landlord intends to impose a claim (written notice by certified mail); tenant has 15 days after receipt of notice to object in writing."
     }
   };
+
+  // 两分支州（A00 裁定：不压单值）——两个数字都来自 FL 的 deadline_days 与 note，各带同一 citation + 链接
+  var STATE_BRANCHES = {
+    "FL": [
+      { when: "If the landlord does not intend to impose a claim on the deposit", days: 15, text: "return the deposit within 15 days after the termination of the rental agreement" },
+      { when: "If the landlord intends to impose a claim on the deposit", days: 30, text: "written notice by certified mail within 30 days after the termination of the rental agreement; the tenant has 15 days after receipt of the notice to object in writing" }
+    ]
+  };
+
+  // 通知要求已核数据：空对象 → 全州（含 7 个已核时限的州）统一兜底句；A01 补核、A00 通知后再填
+  var NOTICE_VERIFIED_STATES = {};
 
   var STATE_NAMES = [
     ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],
@@ -226,35 +291,36 @@
     ["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]
   ];
 
+  // 逐条反驳句（spec §1.2 原文）
   var REASONS = {
     wear: {
       label: "Normal wear and tear",
-      sentence: "I dispute this charge because this is normal wear and tear from ordinary use, not damage.",
+      rebuttal: "I dispute this charge: this is normal wear and tear, not damage I caused.",
       evidence: "I have move-in and move-out photos that show the condition."
     },
     clean: {
       label: "I have photos or video showing it was clean",
-      sentence: "I dispute this charge because I have photos or video from move-out showing this area was clean and in good condition.",
+      rebuttal: "I dispute this charge: I have photos or video showing this item was clean at move-out.",
       evidence: "I can send copies of those photos or video."
     },
     noreceipt: {
       label: "No itemized receipt or invoice",
-      sentence: "I dispute this charge because I have not received an itemized receipt or invoice for it.",
+      rebuttal: "I dispute this charge: I have not received an itemized receipt or invoice for it.",
       evidence: "Please send the itemized receipt or invoice for this charge."
     },
     paid: {
       label: "I already paid for this",
-      sentence: "I dispute this charge because I already paid for this.",
+      rebuttal: "I dispute this charge: I already paid for this item separately.",
       evidence: "I can send proof of that payment."
     },
     fullrepl: {
       label: "The notice or photos don't justify a full replacement charge",
-      sentence: "I dispute this charge: your notice and photos do not support a full replacement charge for this item.",
+      rebuttal: "I dispute this charge: your notice and photos do not support a full replacement charge for this item.",
       evidence: "I can send the move-out photos and video I took."
     },
     other: {
       label: "Other (type it)",
-      sentence: "",
+      rebuttal: "",
       evidence: "I have the related photos and receipts and can send copies."
     }
   };
@@ -271,7 +337,14 @@
     "The Certified Mail receipt (tracking number)"
   ];
 
-  var FALLBACK_TEXT = "We haven't checked your state's deposit deadline against the official statute yet. The letter works without it — contact your local legal aid office before relying on a deadline.";
+  var NEXT_STEPS = [
+    { title: "Mail it yourself.", body: "Print and sign your letter, send it by USPS Certified Mail with Return Receipt, and keep the receipt and a copy." },
+    { title: "No written reply by your reply-by date?", body: "Contact a local legal aid office or your state's consumer protection office, and ask whether the landlord missed your state's deposit deadline." },
+    { title: "Still unresolved?", body: "Ask legal aid whether small claims court is an option; filing fees and rules depend on your state." }
+  ];
+
+  var DEADLINE_FALLBACK = "We haven't checked your state's deposit deadline against the official statute yet. The rebuttal works without it — contact your local legal aid office before relying on a deadline.";
+  var NOTICE_FALLBACK = "We haven't checked your state's notice requirement against the official statute yet. Contact your local legal aid office before relying on a notice rule.";
   var CONTACT_EMAIL = "soloclientlab.com@gmail.com";
 
   var stateSel = document.getElementById("state");
@@ -286,6 +359,10 @@
   var timelineEl = document.getElementById("timelineList");
   var checklistEl = document.getElementById("checklistList");
   var toastEl = document.getElementById("toast");
+  var step2 = document.getElementById("step2");
+  var lawDeadline = document.getElementById("lawDeadline");
+  var lawNotice = document.getElementById("lawNotice");
+  var outputs = document.getElementById("outputs");
   var lastBuilt = null;
 
   STATE_NAMES.forEach(function (entry) {
@@ -295,23 +372,68 @@
     stateSel.appendChild(opt);
   });
 
-  // State deadline table (only verified states get days)
+  function stateName(code) {
+    for (var i = 0; i < STATE_NAMES.length; i++) if (STATE_NAMES[i][0] === code) return STATE_NAMES[i][1];
+    return code;
+  }
+
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = startOfDay(d); x.setDate(x.getDate() + n); return x; }
+  function addWeekdays(d, n) {
+    var x = startOfDay(d), left = n;
+    while (left > 0) {
+      x.setDate(x.getDate() + 1);
+      var day = x.getDay();
+      if (day !== 0 && day !== 6) left -= 1;
+    }
+    return x;
+  }
+  function fmtDate(d) {
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return m[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function parseDateInput(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function parseAmount(raw) {
+    var cleaned = String(raw || "").trim().replace(/[$, \s]/g, "");
+    if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+    var n = Number(cleaned);
+    if (!isFinite(n) || n < 0) return null;
+    return n;
+  }
+  function fmtMoney(n) {
+    var whole = Math.floor(n);
+    var cents = Math.round((n - whole) * 100);
+    if (cents === 100) { whole += 1; cents = 0; }
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + s + (cents ? "." + String(cents).padStart(2, "0") : "");
+  }
+
+  // ---------- State table (verified states only) ----------
   (function renderStateTable() {
     var tbody = document.getElementById("stateTbody");
     Object.keys(VERIFIED_STATES).forEach(function (code) {
       var s = VERIFIED_STATES[code];
       var tr = document.createElement("tr");
+      var br = STATE_BRANCHES[code];
+      var deadlineText = br
+        ? "Two branches: " + s.deadline_days + " days if no claim is intended; 30 days if a claim is intended (written notice by certified mail)"
+        : String(s.deadline_days) + " days from " + s.trigger;
       var cells = [
         s.name + " (" + code + ")",
-        String(s.deadline_days),
-        s.trigger,
+        deadlineText,
+        "Not checked yet",
         s.citation,
-        "",
         "2026-12-15 " + String(s.verified_at).slice(11, 16) + " UTC+8 (A01)"
       ];
       cells.forEach(function (text, i) {
         var td = document.createElement("td");
-        if (i === 4) {
+        if (i === 3) {
           var a = document.createElement("a");
           a.href = s.url;
           a.textContent = s.url;
@@ -327,6 +449,66 @@
     });
   })();
 
+  // ---------- Step 2: state law lines ----------
+  function renderStateLaw() {
+    var code = stateSel.value;
+    lawDeadline.innerHTML = "";
+    lawNotice.innerHTML = "";
+    if (!code) { step2.classList.add("hidden"); return; }
+    step2.classList.remove("hidden");
+
+    var s = VERIFIED_STATES[code];
+    var received = parseDateInput(receivedInput.value);
+
+    if (s) {
+      var br = STATE_BRANCHES[code];
+      if (br) {
+        var ul = document.createElement("ul");
+        br.forEach(function (b) {
+          var li = document.createElement("li");
+          li.appendChild(document.createTextNode("State deadline — " + b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + " — cite: " + s.citation + " "));
+          var a = document.createElement("a");
+          a.href = s.url; a.textContent = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        lawDeadline.appendChild(ul);
+      } else {
+        var p = document.createElement("p");
+        p.appendChild(document.createTextNode("State deadline: " + s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " "));
+        var a2 = document.createElement("a");
+        a2.href = s.url; a2.textContent = s.url; a2.target = "_blank"; a2.rel = "noopener noreferrer";
+        p.appendChild(a2);
+        lawDeadline.appendChild(p);
+
+        if (code === "AZ") {
+          var note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = "Arizona's statute counts days excluding Saturdays, Sundays and legal holidays.";
+          lawDeadline.appendChild(note);
+        }
+        if (received) {
+          // Arizona's own text excludes Saturdays, Sundays and legal holidays; we only skip weekends here.
+          var computed = (code === "AZ") ? addWeekdays(received, s.deadline_days) : addDays(received, s.deadline_days);
+          var c = document.createElement("p");
+          c.className = "muted";
+          c.textContent = "If the clock started on " + fmtDate(received) + " (the date you entered): " + fmtDate(computed) + (code === "AZ" ? " (weekends skipped; legal holidays not counted here)." : " (calendar days).") + " Check the clock-start wording above — it may not be the date the list arrived.";
+          lawDeadline.appendChild(c);
+        }
+      }
+    } else {
+      var f = document.createElement("p");
+      f.textContent = DEADLINE_FALLBACK;
+      lawDeadline.appendChild(f);
+    }
+
+    var n = NOTICE_VERIFIED_STATES[code];
+    var np = document.createElement("p");
+    np.textContent = n ? n.text : NOTICE_FALLBACK;
+    lawNotice.appendChild(np);
+  }
+
+  // ---------- Step 3: rows ----------
   function makeRow() {
     var row = document.createElement("div");
     row.className = "row";
@@ -337,7 +519,8 @@
         '<label class="fld"><span>Amount ($)</span><input type="number" class="amount" min="0" step="0.01" inputmode="decimal" placeholder="250"></label>' +
       '</div>' +
       '<label class="fld"><span>Why you dispute it</span><select class="reason"></select></label>' +
-      '<label class="fld otherwrap" hidden><span>Your reason (one sentence)</span><input type="text" class="other" placeholder="the charge is higher than the item was worth"></label>';
+      '<label class="fld otherwrap" hidden><span>Your reason (one sentence)</span><input type="text" class="other" placeholder="the charge is higher than the item was worth"></label>' +
+      '<div class="rebuttal"><span class="rlabel">Your rebuttal:</span><span class="rtext"></span></div>';
     var sel = row.querySelector(".reason");
     var first = document.createElement("option");
     first.value = "";
@@ -350,9 +533,23 @@
       sel.appendChild(opt);
     });
     var otherWrap = row.querySelector(".otherwrap");
+    var rtext = row.querySelector(".rtext");
+    function updateRebuttal() {
+      var v = sel.value;
+      if (v === "other") {
+        var t = row.querySelector(".other").value.trim();
+        rtext.textContent = t ? ("I dispute this charge: " + t.replace(/[.\s]+$/, "") + ".") : "Type your reason above to see your rebuttal.";
+      } else if (v) {
+        rtext.textContent = REASONS[v].rebuttal;
+      } else {
+        rtext.textContent = "Pick a reason to see your rebuttal.";
+      }
+    }
     sel.addEventListener("change", function () {
       otherWrap.hidden = sel.value !== "other";
+      updateRebuttal();
     });
+    row.querySelector(".other").addEventListener("input", updateRebuttal);
     row.querySelector(".remove").addEventListener("click", function () {
       if (rowsEl.querySelectorAll(".row").length <= 1) {
         row.querySelector(".item").value = "";
@@ -360,11 +557,13 @@
         sel.value = "";
         otherWrap.hidden = true;
         row.querySelector(".other").value = "";
+        updateRebuttal();
         return;
       }
       row.parentNode.removeChild(row);
       renumber();
     });
+    updateRebuttal();
     rowsEl.appendChild(row);
     renumber();
   }
@@ -394,49 +593,36 @@
     checklistEl.appendChild(li);
   });
 
-  function parseAmount(raw) {
-    var cleaned = String(raw || "").trim().replace(/[$, \s]/g, "");
-    if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
-    var n = Number(cleaned);
-    if (!isFinite(n) || n < 0) return null;
-    return n;
-  }
+  NEXT_STEPS.forEach(function (step, i) {
+    var li = document.createElement("li");
+    var wrap = document.createElement("span");
+    wrap.className = "nswrap";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "ns" + i;
+    var txt = document.createElement("span");
+    var t = document.createElement("span");
+    t.className = "nstitle";
+    t.textContent = step.title;
+    txt.appendChild(t);
+    txt.appendChild(document.createTextNode(" " + step.body));
+    var you = document.createElement("span");
+    you.className = "nsyou";
+    you.textContent = "You do this — not us.";
+    txt.appendChild(you);
+    wrap.appendChild(cb);
+    wrap.appendChild(txt);
+    li.appendChild(wrap);
+    document.getElementById("nextStepsList").appendChild(li);
+  });
 
-  function fmtMoney(n) {
-    var whole = Math.floor(n);
-    var cents = Math.round((n - whole) * 100);
-    if (cents === 100) { whole += 1; cents = 0; }
-    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return "$" + s + (cents ? "." + String(cents).padStart(2, "0") : "");
-  }
+  stateSel.addEventListener("change", renderStateLaw);
+  receivedInput.addEventListener("change", renderStateLaw);
 
-  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  function addDays(d, n) { var x = startOfDay(d); x.setDate(x.getDate() + n); return x; }
-  function addWeekdays(d, n) {
-    var x = startOfDay(d), left = n;
-    while (left > 0) {
-      x.setDate(x.getDate() + 1);
-      var day = x.getDay();
-      if (day !== 0 && day !== 6) left -= 1;
-    }
-    return x;
-  }
-  function fmtDate(d) {
-    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    return m[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
-  }
-  function parseDateInput(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
-    if (!m) return null;
-    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    if (isNaN(d.getTime())) return null;
-    return d;
-  }
-
-  function showError(html) {
+  function showError(text) {
     errorEl.innerHTML = "";
     var p = document.createElement("div");
-    p.textContent = html;
+    p.textContent = text;
     errorEl.appendChild(p);
     var p2 = document.createElement("div");
     p2.style.marginTop = "6px";
@@ -452,7 +638,7 @@
 
   function collect() {
     var stateCode = stateSel.value;
-    if (!stateCode) return { error: "Pick a state and add at least one deduction to build the letter." };
+    if (!stateCode) return { error: "Pick a state and add at least one deduction to see your rebuttal." };
     var rows = [];
     var nodes = rowsEl.querySelectorAll(".row");
     for (var i = 0; i < nodes.length; i++) {
@@ -469,26 +655,32 @@
       if (reason === "other" && !other) return { error: "Type your reason for the deduction you marked Other." };
       rows.push({ item: item, amount: amt, reason: reason, other: other });
     }
-    if (!rows.length) return { error: "Pick a state and add at least one deduction to build the letter." };
+    if (!rows.length) return { error: "Pick a state and add at least one deduction to see your rebuttal." };
     var replyDays = parseInt(replyDaysInput.value, 10);
     if (!isFinite(replyDays) || replyDays < 1 || replyDays > 120) replyDays = 14;
     return { stateCode: stateCode, rows: rows, replyDays: replyDays, received: parseDateInput(receivedInput.value) };
   }
 
-  function stateParagraph(code) {
-    var s = VERIFIED_STATES[code];
-    if (!s) return null;
-    return "State deposit deadline: " + s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " (" + s.url + ").";
-  }
-
   function reasonSentence(row) {
     if (row.reason === "other") {
       var t = row.other.replace(/[.\s]+$/, "");
-      return "I dispute this charge because " + t + ".";
+      return "I dispute this charge: " + t + ".";
     }
-    return REASONS[row.reason].sentence;
+    return REASONS[row.reason].rebuttal;
   }
   function evidenceLine(row) { return REASONS[row.reason].evidence; }
+
+  function stateParagraph(code) {
+    var s = VERIFIED_STATES[code];
+    if (!s) return null;
+    var br = STATE_BRANCHES[code];
+    if (br) {
+      var parts = [];
+      br.forEach(function (b) { parts.push("- " + b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + "."); });
+      return "State deposit deadline — " + s.citation + " (" + s.url + "):\n" + parts.join("\n");
+    }
+    return "State deposit deadline: " + s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " (" + s.url + ").";
+  }
 
   function buildLetters(data) {
     var total = 0;
@@ -532,7 +724,7 @@
     f.push("");
     f.push("Re: Follow-up to my dispute letter of [date] — [Rental address]");
     f.push("");
-    f.push("On [date] I sent you my dispute letter about the deductions from my security deposit for [Rental address] by [USPS Certified Mail no. [Certified Mail no.]]. The reply-by date I gave in that letter was [reply-by date] (" + fmtDate(replyBy) + " if you send today), and I have not received a written reply.");
+    f.push("On [date] I sent you my dispute letter about the deductions from my security deposit for [Rental address] by USPS Certified Mail (no. [Certified Mail no.]). The reply-by date I gave in that letter was [reply-by date] (" + fmtDate(replyBy) + " if you send today), and I have not received a written reply.");
     f.push("");
     f.push("I am giving you until [new reply-by date] (" + fmtDate(newReplyBy) + " if you send today) to respond in writing. If I do not hear from you by then, I will contact a local legal aid office or my state's consumer protection office and ask whether small claims court is an option.");
     f.push("");
@@ -542,14 +734,34 @@
     return { letter: letter, followup: followup, today: today, replyBy: replyBy, newReplyBy: newReplyBy };
   }
 
+  function renderRebuttalSummary(data) {
+    var ul = document.getElementById("rebuttalSummary");
+    ul.innerHTML = "";
+    var total = 0;
+    data.rows.forEach(function (r) {
+      total += r.amount;
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = fmtMoney(r.amount) + " — " + r.item + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(reasonSentence(r)));
+      ul.appendChild(li);
+    });
+    var li2 = document.createElement("li");
+    li2.style.fontWeight = "600";
+    li2.textContent = "Total disputed: " + fmtMoney(total);
+    ul.appendChild(li2);
+  }
+
   function renderTimeline(data, built) {
     timelineEl.innerHTML = "";
     function add(when, text) {
       var li = document.createElement("li");
       var w = document.createElement("span");
-      w.className = "when";
+      w.style.fontWeight = "600";
       w.textContent = when;
       li.appendChild(w);
+      li.appendChild(document.createElement("br"));
       li.appendChild(document.createTextNode(text));
       timelineEl.appendChild(li);
     }
@@ -560,39 +772,41 @@
     if (s) {
       var li = document.createElement("li");
       var w = document.createElement("span");
-      w.className = "when";
+      w.style.fontWeight = "600";
       w.textContent = "State deadline (" + s.name + ") — checked against the official statute";
       li.appendChild(w);
-      li.appendChild(document.createTextNode(s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " "));
+      li.appendChild(document.createElement("br"));
+      var br = STATE_BRANCHES[data.stateCode];
+      if (br) {
+        br.forEach(function (b) {
+          li.appendChild(document.createTextNode(b.when + ": " + b.days + " days from " + s.trigger + " — " + b.text + ". "));
+          li.appendChild(document.createElement("br"));
+        });
+        li.appendChild(document.createTextNode("Cite: " + s.citation + " "));
+      } else {
+        li.appendChild(document.createTextNode(s.deadline_days + " days from " + s.trigger + " — cite: " + s.citation + " "));
+      }
       var a = document.createElement("a");
-      a.href = s.url;
-      a.textContent = s.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      a.href = s.url; a.textContent = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       li.appendChild(a);
       if (data.received) {
-        // Arizona's own text excludes Saturdays, Sundays and legal holidays; we only skip weekends here.
         var computed = (data.stateCode === "AZ") ? addWeekdays(data.received, s.deadline_days) : addDays(data.received, s.deadline_days);
-        var br = document.createElement("div");
-        br.className = "muted";
-        br.textContent = "If the clock started on " + fmtDate(data.received) + " (the date you entered): " + fmtDate(computed) + (data.stateCode === "AZ" ? " (weekends skipped; legal holidays not counted here)." : " (calendar days).") + " Check the clock-start wording above — it may not be the date the list arrived.";
-        li.appendChild(br);
+        var div = document.createElement("div");
+        div.className = "muted";
+        div.textContent = "If the clock started on " + fmtDate(data.received) + " (the date you entered): " + fmtDate(computed) + (data.stateCode === "AZ" ? " (weekends skipped; legal holidays not counted here)." : " (calendar days).") + " Check the clock-start wording — it may not be the date the list arrived.";
+        li.appendChild(div);
       }
       timelineEl.appendChild(li);
     } else {
       var li2 = document.createElement("li");
       var w2 = document.createElement("span");
-      w2.className = "when";
+      w2.style.fontWeight = "600";
       w2.textContent = "State deadline — not shown for " + stateName(data.stateCode);
       li2.appendChild(w2);
-      li2.appendChild(document.createTextNode(FALLBACK_TEXT));
+      li2.appendChild(document.createElement("br"));
+      li2.appendChild(document.createTextNode(DEADLINE_FALLBACK));
       timelineEl.appendChild(li2);
     }
-  }
-
-  function stateName(code) {
-    for (var i = 0; i < STATE_NAMES.length; i++) if (STATE_NAMES[i][0] === code) return STATE_NAMES[i][1];
-    return code;
   }
 
   function build() {
@@ -607,8 +821,10 @@
     lastBuilt = { data: data, built: built };
     letterEl.textContent = built.letter;
     followupEl.textContent = built.followup;
+    renderRebuttalSummary(data);
     renderTimeline(data, built);
-    document.getElementById("outputs").scrollIntoView({ block: "start", behavior: "smooth" });
+    outputs.classList.remove("hidden");
+    outputs.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   buildBtn.addEventListener("click", build);
@@ -616,6 +832,15 @@
   function combinedText() {
     if (!lastBuilt) return "";
     return [
+      "=== YOUR REBUTTAL ===",
+      Array.prototype.map.call(document.querySelectorAll("#rebuttalSummary li"), function (li) { return "- " + li.textContent; }).join("\n"),
+      "",
+      "=== YOUR NEXT STEPS ===",
+      Array.prototype.map.call(document.querySelectorAll("#nextStepsList li"), function (li) {
+        var cb = li.querySelector("input");
+        return "[" + (cb && cb.checked ? "x" : " ") + "] " + li.textContent;
+      }).join("\n"),
+      "",
       "=== YOUR DISPUTE LETTER ===",
       letterEl.textContent,
       "",
@@ -632,6 +857,7 @@
       }).join("\n"),
       "",
       "You mail it yourself. We don't mail, call, or file anything for you.",
+      "We don't call your landlord or follow up for you. You send everything yourself.",
       "General information and a template, not legal advice. No outcome is guaranteed.",
       "Everything stays in your browser. Nothing you type is uploaded or saved."
     ].join("\n");

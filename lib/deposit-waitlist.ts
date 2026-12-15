@@ -61,7 +61,7 @@ export const usStates = [
 
 export const securityDepositStuckSteps = [
   { value: "write_back", label: "Not sure what to write back" },
-  { value: "deadline", label: "Not sure which state deadline applies to my dates" },
+  { value: "deadline", label: "Not sure which state deadline or notice rule applies to my dates" },
   { value: "next_step", label: "Not sure what to send next, or when" },
   { value: "other", label: "Something else" }
 ] as const;
