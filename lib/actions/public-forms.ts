@@ -9,6 +9,13 @@ import { enforceRateLimit } from "@/lib/platform/rate-limit";
 import { getText, leadRadarFeedbackSchema, maybeSyncMailerLite, saveUploadedFeedbackAttachment, subscribeSchema, waitlistSchema } from "./shared";
 
 import { addFeedbackEntry, addWaitlistEntry, getSubscriberByEmail, saveSubscriber } from "@/lib/domains/leads";
+import {
+  SECURITY_DEPOSIT_SLUG,
+  buildSecurityDepositNote,
+  isStuckStep,
+  isUsStateCode,
+  normalizeAmount
+} from "@/lib/deposit-waitlist";
 import { withDatabaseTimeout } from "@/lib/domains/commerce";
 import { trackTrialEvent } from "@/lib/domains/analytics";
 import { revalidatePath } from "next/cache";
@@ -99,11 +106,33 @@ export async function joinWaitlist(
     source_page: getText(formData, "source_page") || undefined,
     post_slug: getText(formData, "post_slug") || undefined,
     interest_tag: getText(formData, "interest_tag") || undefined,
-    note: getText(formData, "note") || undefined
+    note: getText(formData, "note") || undefined,
+    state: getText(formData, "state") || undefined,
+    amount: getText(formData, "amount") || undefined,
+    stuck_step: getText(formData, "stuck_step") || undefined
   });
 
   if (!parsed.success) {
     return { success: false, message: "Please complete the access request with a valid email." };
+  }
+
+  // 仅 security-deposit-demand-letter：state / amount / stuck_step 三栏必填并校验，
+  // 三项写进 note 列（read_leads.mjs 可读回）；其他 waitlist slug 不走这段。
+  let waitlistNote = parsed.data.note;
+  if (parsed.data.page_slug === SECURITY_DEPOSIT_SLUG) {
+    const state = (parsed.data.state ?? "").trim().toUpperCase();
+    const amount = normalizeAmount(parsed.data.amount ?? "");
+    const stuckStep = (parsed.data.stuck_step ?? "").trim();
+    if (!isUsStateCode(state)) {
+      return { success: false, message: "Please pick your state from the list." };
+    }
+    if (amount === null) {
+      return { success: false, message: "Please enter the amount the landlord kept as a number, e.g. 1850." };
+    }
+    if (!isStuckStep(stuckStep)) {
+      return { success: false, message: "Please pick where you are stuck right now." };
+    }
+    waitlistNote = buildSecurityDepositNote({ state, amount, stuckStep });
   }
 
   await addWaitlistEntry({
@@ -112,7 +141,7 @@ export async function joinWaitlist(
     email: parsed.data.email,
     source_page: parsed.data.source_page,
     interest_tag: parsed.data.interest_tag,
-    note: parsed.data.note
+    note: waitlistNote
   });
   await saveSubscriber({
     email: parsed.data.email,

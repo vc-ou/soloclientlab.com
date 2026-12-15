@@ -100,6 +100,36 @@ export const waitlistProjects = {
     ],
     whoThisIsFor:
       "B2B service businesses, custom manufacturing teams, and operators using TikTok or short-form video comments to spot overseas demand before it becomes a formal inquiry."
+  },
+  "security-deposit-demand-letter": {
+    slug: "security-deposit-demand-letter",
+    name: "Deposit Dispute Letter Builder",
+    headline: "Deposit Dispute Letter Builder: updates and access",
+    subtitle:
+      "Tell me your state, the amount the landlord kept, and where you are stuck. Leave your email if you want to hear when the builder adds verified state deposit deadlines.",
+    fitItems: [
+      {
+        title: "The deduction list is still sitting there",
+        body: "You disagree with the charges but have not sent a written response yet."
+      },
+      {
+        title: "You want the dates in one place",
+        body: "Which date matters, what to send next, and when."
+      },
+      {
+        title: "You would rather send it yourself",
+        body: "You want a letter you can sign and mail without hiring anyone."
+      }
+    ],
+    outcomeItems: [
+      "List each deduction you are disputing",
+      "Generate a line-by-line dispute letter",
+      "Get a follow-up letter for your reply-by date",
+      "Read a dated timeline for your next steps",
+      "Work through an evidence checklist before mailing"
+    ],
+    whoThisIsFor:
+      "US renters who moved out, disagree with a landlord's deposit deductions, and want a written dispute letter to mail themselves."
   }
 } as const;
 

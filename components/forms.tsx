@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { trackPlausibleEvent } from "@/components/plausible-events";
 import { joinWaitlist } from "@/lib/actions";
 import { waitlistInterestOptions } from "@/lib/content";
+import { SECURITY_DEPOSIT_SLUG, securityDepositStuckSteps, usStates } from "@/lib/deposit-waitlist";
 import type { ActionState } from "@/lib/types";
 
 /**
@@ -73,6 +74,7 @@ type WaitlistFormProps = {
 
 export function WaitlistForm({ projectName, pageSlug, sourcePage, postSlug }: WaitlistFormProps) {
   const [state, action, pending] = useActionState(joinWaitlist, initialState);
+  const isSecurityDeposit = pageSlug === SECURITY_DEPOSIT_SLUG;
   const lastTrackedEvent = useRef<string | undefined>(undefined);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
@@ -132,26 +134,66 @@ export function WaitlistForm({ projectName, pageSlug, sourcePage, postSlug }: Wa
           <input name="email" type="email" placeholder="you@example.com" required />
         </label>
 
-        <label className="field">
-          <span>What interests you most? (optional)</span>
-          <select name="interest_tag" defaultValue="">
-            <option value="">Select what interests you</option>
-            {waitlistInterestOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        {isSecurityDeposit ? (
+          <>
+            <label className="field">
+              <span>Your state</span>
+              <select name="state" defaultValue="" required>
+                <option value="">Select your state</option>
+                {usStates.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-        <label className="field">
-          <span>Anything else we should know? (optional)</span>
-          <textarea
-            name="note"
-            rows={4}
-            placeholder="Tell us where leads, positioning, content, or follow-up currently breaks down."
-          />
-        </label>
+            <label className="field">
+              <span>How much did the landlord keep? ($)</span>
+              <input
+                name="amount"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="1850"
+                required
+              />
+            </label>
+
+            <fieldset className="field">
+              <legend>Where are you stuck right now?</legend>
+              {securityDepositStuckSteps.map((step) => (
+                <label key={step.value}>
+                  <input name="stuck_step" type="radio" value={step.value} required /> {step.label}
+                </label>
+              ))}
+            </fieldset>
+          </>
+        ) : (
+          <>
+            <label className="field">
+              <span>What interests you most? (optional)</span>
+              <select name="interest_tag" defaultValue="">
+                <option value="">Select what interests you</option>
+                {waitlistInterestOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="field">
+              <span>Anything else we should know? (optional)</span>
+              <textarea
+                name="note"
+                rows={4}
+                placeholder="Tell us where leads, positioning, content, or follow-up currently breaks down."
+              />
+            </label>
+          </>
+        )}
 
         <button type="submit" className="button primary" disabled={pending && !timedOut}>
           {pending && !timedOut ? "Requesting..." : "Request access"}
