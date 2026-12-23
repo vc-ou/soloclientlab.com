@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RecordFiveLines } from "@/components/record-card";
+import { RecordWrongCall } from "@/components/record-card";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { getPublicRecordBySlug, getPublicRecords } from "@/lib/domains/records";
 
@@ -34,6 +34,11 @@ export async function generateMetadata({ params }: RecordPageProps): Promise<Met
   };
 }
 
+const COMPARISON = [
+  { key: "stuck", label: "The wrong turn", tone: "wrong" },
+  { key: "change", label: "The correction", tone: "right" }
+] as const;
+
 export default async function RecordPage({ params }: RecordPageProps) {
   const { slug } = await params;
   const record = await getPublicRecordBySlug(slug);
@@ -45,18 +50,36 @@ export default async function RecordPage({ params }: RecordPageProps) {
   return (
     <div className="scl-record-page container">
       <p className="scl-record-back"><Link href="/" prefetch={false}>← All records</Link></p>
-      <article className="scl-record-detail">
-        <div className="scl-record-card-head">
-          <span className="scl-record-date">{record.date}</span>
-          <span className="scl-record-series">{record.series_code} · {record.series_name}</span>
-          {record.title ? <span className="scl-record-title">{record.title}</span> : null}
-        </div>
-        <div className="scl-record-card-body">
-          <RecordFiveLines record={record} />
-        </div>
+
+      <article className="scl-note-detail">
+        <header className="scl-note-detail-head">
+          <div className="scl-note-meta">
+            <time className="scl-note-date">{record.date}</time>
+            <span className="scl-series-pill">{record.series_code} · {record.series_name}</span>
+          </div>
+          <h1>{record.title || record.scene}</h1>
+          <p className="scl-note-lead">{record.scene}</p>
+        </header>
+
+        <section className="scl-note-section" aria-label="Result">
+          <h2>What happened</h2>
+          <p>{record.result}</p>
+        </section>
+
+        <section className="scl-compare" aria-label="Wrong turn and correction">
+          {COMPARISON.map((item) => (
+            <div className={`scl-compare-col is-${item.tone}`} key={item.key}>
+              <h2>{item.label}</h2>
+              <p>{record[item.key]}</p>
+            </div>
+          ))}
+        </section>
+
+        <RecordWrongCall text={record.wrong_call} />
+
         {record.tool_link ? (
-          <div className="scl-record-tool">
-            <span>Tool from this record</span>
+          <div className="scl-note-tool">
+            <span>Built after this record</span>
             <Link href={record.tool_link} prefetch={false}>{record.tool_link} →</Link>
           </div>
         ) : null}
@@ -77,7 +100,9 @@ export default async function RecordPage({ params }: RecordPageProps) {
         </section>
       ) : null}
 
-      <SubscribeForm sourcePage="record" />
+      <section className="scl-note-subscribe">
+        <SubscribeForm sourcePage="record-detail" sourceType="newsletter_page" label="Get the next honest record by email" />
+      </section>
     </div>
   );
 }

@@ -1,29 +1,35 @@
 /* 站点样式 第 1/5 段（按顺序导入，级联顺序与原 globals.css 一致） */
-/* 档案纸色（§6.3）：全站顶栏 / 页脚 / 主行动统一口径 */
+/* 个人成长手记视觉系统：宣纸白 / 炭灰 / 琥珀 / 赤陶反思色 */
 :root {
-  --bg: #f9f8f4;
-  --paper: #ffffff;
+  --bg: #faf9f7;
+  --paper: #faf9f7;
   --surface: #ffffff;
   --surface-strong: #ffffff;
-  --surface-muted: #f3f1e9;
-  --ink: #15171a;
-  --text: #15171a;
-  --muted: #4a5b66;
-  --line: #e2ddca;
-  --line-strong: #d5cfb8;
-  --primary: #2156f3;
-  --primary-dark: #1743c7;
-  --primary-soft: #e8eeff;
-  --accent: #faa634;
+  --surface-muted: #f4f2ee;
+  --ink: #1c1b18;
+  --text: #1c1b18;
+  --muted: #6b6862;
+  --line: #eae8e3;
+  --line-strong: #dcd8d0;
+  --primary: #a54a1f;
+  --primary-dark: #8a3b17;
+  --primary-soft: #fceee5;
+  --accent: #e88d2a;
+  --accent-soft: #fff3e4;
+  --danger-soft: #fdf4f2;
+  --danger: #c84b31;
   --success: #0f7a5a;
-  --shadow: 0 18px 45px rgb(24 26 31 / 0.1);
-  --shadow-soft: 0 10px 30px rgb(24 26 31 / 0.06);
+  --shadow: 0 18px 45px rgb(28 27 24 / 0.08);
+  --shadow-soft: 0 4px 24px rgb(28 27 24 / 0.04);
   --radius-lg: 20px;
-  --radius-md: 14px;
+  --radius-md: 16px;
   --radius-sm: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
   --container: 1200px;
-  --display: "Source Sans 3", sans-serif;
-  --body: "Source Sans 3", sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --display: "Newsreader", Georgia, serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
   --mono: "IBM Plex Mono", monospace;
 }
 
@@ -183,7 +189,7 @@ button {
   z-index: 50;
   backdrop-filter: blur(20px);
   background: rgba(255, 255, 255, 0.72);
-  border-bottom: 1px solid rgba(92, 47, 224, 0.06);
+  border-bottom: 1px solid rgba(232, 141, 42, 0.06);
 }
 
 .nav-shell {
@@ -250,7 +256,7 @@ button {
   bottom: -10px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), #7a57ff);
+  background: linear-gradient(90deg, var(--primary), #e88d2a);
 }
 
 .header-nav.is-pending .nav-link:not(.is-pending) {
@@ -265,7 +271,7 @@ button {
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  border: 1.5px solid rgba(91, 47, 224, 0.2);
+  border: 1.5px solid rgba(232, 141, 42, 0.2);
   border-top-color: var(--primary);
   animation: nav-spin 0.7s linear infinite;
 }
@@ -279,7 +285,7 @@ button {
 }
 
 .header-nav.is-pending .nav-progress {
-  background: rgba(91, 47, 224, 0.08);
+  background: rgba(232, 141, 42, 0.08);
 }
 
 .header-nav.is-pending .nav-progress::after {
@@ -288,7 +294,7 @@ button {
   width: 38%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(91, 47, 224, 0), var(--primary), rgba(122, 87, 255, 0));
+  background: linear-gradient(90deg, rgba(232, 141, 42, 0), var(--primary), rgba(232, 141, 42, 0));
   animation: nav-progress-slide 0.9s ease-in-out infinite;
 }
 
@@ -306,7 +312,7 @@ button {
   padding: 36px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 240, 255, 0.88));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 243, 228, 0.88));
   box-shadow: var(--shadow-soft);
 }
 
@@ -321,7 +327,7 @@ button {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  background: rgba(105, 82, 202, 0.1);
+  background: rgba(232, 141, 42, 0.1);
 }
 
 .route-loading-bar::after,
@@ -373,7 +379,7 @@ button {
 .route-loading-post-card {
   position: relative;
   overflow: hidden;
-  background: rgba(105, 82, 202, 0.1);
+  background: rgba(232, 141, 42, 0.1);
 }
 
 .route-loading-pill::after,
@@ -413,7 +419,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 240, 255, 0.88));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 243, 228, 0.88));
 }
 
 .route-loading-sidebar {
@@ -469,7 +475,7 @@ button {
   align-items: center;
   padding: 72px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 240, 255, 0.9));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 243, 228, 0.9));
   box-shadow: var(--shadow-soft);
   border-radius: var(--radius-lg);
 }
@@ -545,8 +551,8 @@ h3 {
   min-height: 430px;
   border-radius: 32px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(120, 82, 255, 0.16), transparent 36%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(242, 237, 255, 0.88));
+    radial-gradient(circle at 50% 0%, rgba(232, 141, 42, 0.16), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 243, 228, 0.88));
   border: 1px solid var(--line);
   padding: 34px;
   display: flex;
@@ -724,10 +730,10 @@ h3 {
   height: 42px;
   flex: 0 0 auto;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(91, 47, 224, 0.12), rgba(113, 70, 255, 0.2));
-  border: 1px solid rgba(91, 47, 224, 0.12);
+  background: linear-gradient(135deg, rgba(232, 141, 42, 0.12), rgba(232, 141, 42, 0.2));
+  border: 1px solid rgba(232, 141, 42, 0.12);
   color: var(--primary);
-  box-shadow: 0 10px 24px rgba(91, 47, 224, 0.08);
+  box-shadow: 0 10px 24px rgba(232, 141, 42, 0.08);
 }
 
 .proof-icon svg {
@@ -837,7 +843,7 @@ h3 {
 
 .products-hero-accent {
   display: inline-block;
-  border-bottom: 6px solid rgba(68, 115, 255, 0.45);
+  border-bottom: 6px solid rgba(232, 141, 42, 0.45);
   padding-bottom: 6px;
 }
 
@@ -879,7 +885,7 @@ h3 {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(68, 115, 255, 0.12);
+  background: rgba(232, 141, 42, 0.12);
   color: var(--accent);
   font-size: 1.1rem;
   font-weight: 700;
@@ -917,7 +923,7 @@ h3 {
 .products-tab.is-active {
   background: var(--surface-strong);
   color: var(--text);
-  box-shadow: 0 2px 8px rgba(28, 44, 72, 0.08), inset 0 0 0 1px rgba(68, 115, 255, 0.12);
+  box-shadow: 0 2px 8px rgba(28, 44, 72, 0.08), inset 0 0 0 1px rgba(232, 141, 42, 0.12);
 }
 
 .products-sort {
@@ -1072,7 +1078,7 @@ h3 {
 }
 
 .product-preview-side .is-active {
-  background: rgba(68, 115, 255, 0.9);
+  background: rgba(232, 141, 42, 0.9);
 }
 
 .product-preview-main {

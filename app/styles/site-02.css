@@ -13,7 +13,7 @@
 
 .product-preview-row.short {
   width: 58%;
-  background: rgba(68, 115, 255, 0.66);
+  background: rgba(232, 141, 42, 0.66);
 }
 
 .product-preview-dashboard {
@@ -52,11 +52,11 @@
 .product-preview-map span {
   height: 58px;
   border-radius: 16px;
-  background: rgba(68, 115, 255, 0.12);
+  background: rgba(232, 141, 42, 0.12);
 }
 
 .product-preview-map span.highlight {
-  background: rgba(68, 115, 255, 0.3);
+  background: rgba(232, 141, 42, 0.3);
 }
 
 .product-preview-footer {
@@ -145,7 +145,7 @@
   width: 70px;
   height: 70px;
   border-radius: 18px;
-  background: rgba(68, 115, 255, 0.12);
+  background: rgba(232, 141, 42, 0.12);
   color: var(--accent);
   font-size: 1.8rem;
 }
@@ -203,11 +203,11 @@
   justify-items: start;
   min-height: 320px;
   padding: 36px;
-  border: 1px dashed rgba(105, 82, 202, 0.2);
+  border: 1px dashed rgba(232, 141, 42, 0.2);
   border-radius: var(--radius-md);
   background:
-    radial-gradient(circle at top left, rgba(120, 82, 255, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 240, 255, 0.78));
+    radial-gradient(circle at top left, rgba(232, 141, 42, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 243, 228, 0.78));
   box-shadow: var(--shadow-soft);
 }
 
@@ -245,7 +245,7 @@
   padding: 30px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 240, 255, 0.84));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 243, 228, 0.84));
   box-shadow: var(--shadow-soft);
 }
 
@@ -261,8 +261,8 @@
 
 .resource-hub-card-primary {
   background:
-    radial-gradient(circle at top right, rgba(120, 82, 255, 0.14), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 240, 255, 0.88));
+    radial-gradient(circle at top right, rgba(232, 141, 42, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 243, 228, 0.88));
 }
 
 .post-grid {
@@ -484,8 +484,8 @@
 
 .markdown-editor-surface:focus,
 .markdown-editor-source:focus {
-  border-color: rgba(91, 47, 224, 0.38);
-  box-shadow: 0 0 0 4px rgba(91, 47, 224, 0.08);
+  border-color: rgba(232, 141, 42, 0.38);
+  box-shadow: 0 0 0 4px rgba(232, 141, 42, 0.08);
 }
 
 .markdown-editor-surface:empty::before {
@@ -653,7 +653,7 @@
   border-radius: 24px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(140deg, rgba(92, 47, 224, 0.12), rgba(92, 47, 224, 0.02)),
+    linear-gradient(140deg, rgba(232, 141, 42, 0.12), rgba(232, 141, 42, 0.02)),
     linear-gradient(40deg, #dad2ff, #f8f4ff);
 }
 
@@ -910,7 +910,7 @@
   justify-content: center;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(105, 82, 202, 0.12);
+  border: 1px solid rgba(232, 141, 42, 0.12);
   background: rgba(255, 255, 255, 0.82);
   color: var(--primary-dark);
   font-size: 0.86rem;
@@ -921,7 +921,7 @@
   max-width: 62rem;
   padding: 14px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(105, 82, 202, 0.12);
+  border: 1px solid rgba(232, 141, 42, 0.12);
   background: linear-gradient(180deg, rgba(241, 235, 255, 0.76), rgba(255, 255, 255, 0.9));
 }
 
@@ -940,7 +940,7 @@
   max-width: 62rem;
   padding: 16px 18px;
   border-radius: 20px;
-  border: 1px solid rgba(105, 82, 202, 0.14);
+  border: 1px solid rgba(232, 141, 42, 0.14);
   background: linear-gradient(180deg, rgba(247, 243, 255, 0.88), rgba(255, 255, 255, 0.92));
   box-shadow: 0 10px 24px rgba(59, 42, 125, 0.04);
 }
@@ -1017,7 +1017,7 @@
   align-content: start;
   gap: 8px;
   padding-top: 16px;
-  border-top: 2px solid rgba(105, 82, 202, 0.16);
+  border-top: 2px solid rgba(232, 141, 42, 0.16);
 }
 
 .leadradar-seo-grid h3,
@@ -1044,7 +1044,7 @@
 .leadradar-comparison-wrap {
   overflow-x: auto;
   margin-top: 8px;
-  border: 1px solid rgba(105, 82, 202, 0.14);
+  border: 1px solid rgba(232, 141, 42, 0.14);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.72);
 }
@@ -1059,7 +1059,7 @@
 .leadradar-comparison th,
 .leadradar-comparison td {
   padding: 16px 18px;
-  border-bottom: 1px solid rgba(105, 82, 202, 0.1);
+  border-bottom: 1px solid rgba(232, 141, 42, 0.1);
   vertical-align: top;
   line-height: 1.55;
 }
@@ -1097,15 +1097,15 @@
 .leadradar-hero-panel {
   align-content: start;
   background:
-    radial-gradient(circle at top right, rgba(120, 82, 255, 0.18), transparent 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 240, 255, 0.88));
+    radial-gradient(circle at top right, rgba(232, 141, 42, 0.18), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 243, 228, 0.88));
 }
 
 .leadradar-mini-stat {
   padding: 18px 20px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(105, 82, 202, 0.12);
+  border: 1px solid rgba(232, 141, 42, 0.12);
 }
 
 .leadradar-mini-stat strong {

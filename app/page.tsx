@@ -61,10 +61,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <div className="scl-record-home" id="top">
-      <section className="scl-record-head container">
-        <div className="scl-mono">Record stream · Series 01: Listing Autopsy</div>
+      <section className="scl-record-hero container">
+        <span className="scl-hero-badge">Series 01 · Listing Autopsy</span>
         <h1>One scene at a time.</h1>
-        <p>Where it got stuck, what I changed, what actually happened — including the calls I got wrong.</p>
+        <p>Where a real scene got stuck, the one thing I changed, what the numbers did — including the calls I got wrong.</p>
       </section>
 
       <nav className="scl-series-nav container" aria-label="Filter by series">
@@ -87,9 +87,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <section className="scl-record-stream container" aria-label="Record stream">
         {firstRecord ? (
           <div className="scl-record-first">
-            <div className="scl-mono">Latest record</div>
+            <div className="scl-section-eyebrow">Latest record</div>
             <RecordCard record={firstRecord} firstScreen />
-            <SubscribeForm sourcePage="record-first" sourceType="home" label="Subscribe to new records" />
           </div>
         ) : null}
 
@@ -108,30 +107,41 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       </section>
 
       <section className="scl-tools-section container" id="tools">
-        <div className="scl-mono">Tools</div>
-        <h2>Tools that came after the judgment</h2>
+        <div className="scl-section-eyebrow">Tools</div>
+        <h2>Built from the record, not before it.</h2>
         <div className="scl-tool-grid">
           {products.map((product) => (
             <article className="scl-tool-card" key={product.id}>
+              <div className="scl-tool-icon" aria-hidden="true">↗</div>
               <h3>{displayProductName(product.name)}</h3>
               <p>{product.short_description ?? product.promise ?? ""}</p>
-              <ToolOrigin originRecord={product.origin_record} />
-              <Link href={`/products/${product.slug}`} prefetch={false}>See the tool →</Link>
+              <div className="scl-tool-foot">
+                <ToolOrigin originRecord={product.origin_record} />
+                <Link href={`/products/${product.slug}`} prefetch={false}>See the tool →</Link>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
       <section className="scl-about-section container" id="about">
-        <div className="scl-mono">About</div>
-        <p>I keep these records myself. My judgment can be wrong — when it is, I leave it published.</p>
+        <div className="scl-section-eyebrow">About</div>
+        <blockquote className="scl-about-quote">
+          “My judgment can be wrong — when it is, I leave it published.”
+        </blockquote>
+        <p>I keep these records myself, one real scene at a time, so the mistakes stay visible.</p>
         <Link href="/about" prefetch={false}>More about the method →</Link>
       </section>
 
       <section className="scl-closing container" id="subscribe">
-        <div className="scl-mono">Subscribe</div>
-        <h2>Get new records by email.</h2>
-        <SubscribeForm sourcePage="home-bottom" sourceType="home" />
+        <div className="scl-subscribe-card">
+          <div className="scl-subscribe-copy">
+            <span className="scl-hero-badge">By email</span>
+            <h2>One honest record, when there&apos;s one worth writing.</h2>
+            <p>No filler, no schedule to keep — just the next real scene, what changed, and what I got wrong.</p>
+          </div>
+          <SubscribeForm sourcePage="home-bottom" sourceType="home" label="Get the next record by email" />
+        </div>
       </section>
     </div>
   );

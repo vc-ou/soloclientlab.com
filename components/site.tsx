@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeaderNav } from "@/components/header-nav";
+import { SubscribeForm } from "@/components/subscribe-form";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { labelForTopic, formatDate } from "@/lib/format";
 import type { Post } from "@/lib/types";
@@ -15,7 +16,7 @@ export function SiteHeader() {
         </Link>
         <HeaderNav />
         <ThemeToggle />
-        <Link href="/#subscribe" className="button primary header-explore" prefetch={false}>
+        <Link href="/#subscribe" className="button header-explore" prefetch={false}>
           Subscribe <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -60,7 +61,10 @@ export function SiteFooter() {
 
         <div className="footer-meta">
           <div>&copy; {currentYear} SoloClientLab.com. All rights reserved.</div>
-          <div>A public case file of scene fixes.</div>
+          <div className="footer-subscribe">
+            <span>One honest record, by email.</span>
+            <SubscribeForm sourcePage="footer" sourceType="newsletter_page" variant="footer" />
+          </div>
         </div>
       </div>
     </footer>
