@@ -41,7 +41,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0 18px;
+  margin-top: 24px;
+  margin-bottom: 18px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--scl-line);
 }
