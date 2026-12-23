@@ -157,3 +157,49 @@ export async function ensureProductPaymentsEmailNullable() {
   await writeSql`alter table product_payments alter column email drop not null`;
   ensuredProductPaymentsEmailNullable = true;
 }
+
+let ensuredRecordsTables = false;
+
+export async function ensureRecordsTables() {
+  if (ensuredRecordsTables || !hasDatabaseUrl()) {
+    return;
+  }
+
+  const writeSql = getWriteSql();
+  await writeSql`
+    create table if not exists series (
+      id text primary key,
+      code text not null unique,
+      name text not null,
+      description text,
+      sort_order integer not null default 0,
+      status text not null default 'active',
+      created_at timestamptz not null,
+      updated_at timestamptz not null
+    )
+  `;
+  await writeSql`
+    create table if not exists records (
+      id text primary key,
+      date date not null,
+      series_id text not null references series(id),
+      title text,
+      scene text not null,
+      stuck text not null,
+      change text not null,
+      result text not null,
+      wrong_call text not null,
+      tool_link text,
+      status text not null,
+      slug text not null unique,
+      created_at timestamptz not null,
+      updated_at timestamptz not null
+    )
+  `;
+  await writeSql`alter table products add column if not exists origin_record text`;
+  await writeSql`create index if not exists idx_records_date on records (date desc)`;
+  await writeSql`create index if not exists idx_records_series_id on records (series_id)`;
+  await writeSql`create index if not exists idx_records_status on records (status)`;
+  await writeSql`create index if not exists idx_series_sort_order on series (sort_order)`;
+  ensuredRecordsTables = true;
+}

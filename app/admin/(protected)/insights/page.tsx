@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdminShell, MetricCard, SimpleTable } from "@/components/admin";
+import { AdminSeoDashboard } from "@/components/admin-seo-dashboard";
 import { getDashboardMetrics, getPostPerformance, getProductAdminMetrics, getRecentErrors } from "@/lib/domains/analytics";
 
 const gscUrl = "https://search.google.com/search-console";
@@ -17,8 +18,10 @@ export default async function AdminInsightsPage() {
   return (
     <AdminShell title="数据">
       <div className="admin-topbar">
-        <p>站内事件是唯一可信的转化口径；外部流量请到 GSC / Bing / Umami 看。</p>
+        <p>站内事件是唯一可信的转化口径；GSC / Bing 由后台服务端直连 API 拉取，Umami 暂为外链。凭据不出服务端。</p>
       </div>
+
+      <AdminSeoDashboard />
 
       <div className="admin-grid metrics">
         <MetricCard label="已发布文章" value={metrics.publishedPosts} />
@@ -79,7 +82,7 @@ export default async function AdminInsightsPage() {
       <section className="activity-card" style={{ marginTop: 24 }}>
         <h2>外部数据</h2>
         <p className="metric-hint" style={{ marginBottom: 12 }}>
-          后台不重造搜索图表。每周用 scripts/gsc-collect.py 产出快照；以下为直达入口。
+          上方看板已走服务端直连 GSC / Bing API（/api/admin/seo-metrics）；以下为外部直达入口。
         </p>
         <div className="order-links">
           <a className="button ghost" href={gscUrl} target="_blank" rel="noreferrer">

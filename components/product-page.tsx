@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PayPalCheckoutButton } from "@/components/paypal-checkout-button";
 import { TrackProductPageView } from "@/components/product-events";
+import { ToolOrigin } from "@/components/tool-origin";
 import type { Product } from "@/lib/types";
 
 function formatUsd(cents: number, currency = "USD") {
@@ -175,6 +176,7 @@ export function ProductPage({ product }: { product: Product }) {
             <span className="product-detail-category">{getProductCategory(product)}</span>
             <h1>{product.hero_title ?? product.name}</h1>
             <p>{product.hero_description ?? product.short_description ?? product.promise ?? ""}</p>
+            <ToolOrigin originRecord={product.origin_record} />
             <div className="product-detail-actions">
               {product.payment_enabled ? (
                 <PayPalCheckoutButton productSlug={product.slug} sourcePage={`/products/${product.slug}#hero`}>

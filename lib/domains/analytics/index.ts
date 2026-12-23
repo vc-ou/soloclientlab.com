@@ -7,3 +7,5 @@ export * from "./service";
 export * from "./aggregates";
 export * from "./today";
 export * from "./errors";
+export * from "./seo-types";
+export * from "./seo-metrics";

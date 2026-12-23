@@ -2,9 +2,12 @@ import { notFound } from "next/navigation";
 import { AdminShell, FormActions } from "@/components/admin";
 import { AdminDemandFields } from "@/components/admin-demand-fields";
 import { PostEditorFields } from "@/components/post-editor-fields";
-import { upsertDemand, upsertPost } from "@/lib/actions";
+import { upsertDemand, upsertPost, upsertRecord, upsertSeries } from "@/lib/actions";
 import { getAdminPosts, getAnyPostById } from "@/lib/domains/content";
+import { getAdminRecordById, getAdminSeries } from "@/lib/domains/records";
 import { getDemandById } from "@/lib/domains/leads";
+import { AdminRecordFields } from "@/components/admin-record-fields";
+import { AdminSeriesFields } from "@/components/admin-series-fields";
 
 type ContentEditorProps = {
   params: Promise<{ kind: string; id: string }>;
@@ -14,6 +17,38 @@ type ContentEditorProps = {
 export default async function ContentEditorPage({ params, searchParams }: ContentEditorProps) {
   const { kind, id } = await params;
   const { error } = await searchParams;
+
+  if (kind === "record") {
+    const [record, series] = await Promise.all([
+      id === "new" ? Promise.resolve(null) : getAdminRecordById(id),
+      getAdminSeries()
+    ]);
+    if (id !== "new" && !record) notFound();
+
+    return (
+      <AdminShell title={record ? "编辑记录" : "新建记录"}>
+        <form action={upsertRecord} className="admin-form">
+          {error ? <p className="admin-action-feedback">{decodeURIComponent(error)}</p> : null}
+          <AdminRecordFields record={record} series={series} />
+        </form>
+      </AdminShell>
+    );
+  }
+
+  if (kind === "series") {
+    const allSeries = await getAdminSeries();
+    const item = id === "new" ? null : allSeries.find((entry) => entry.id === id) ?? null;
+    if (id !== "new" && !item) notFound();
+
+    return (
+      <AdminShell title={item ? "编辑 Series" : "新建 Series"}>
+        <form action={upsertSeries} className="admin-form">
+          {error ? <p className="admin-action-feedback">{decodeURIComponent(error)}</p> : null}
+          <AdminSeriesFields series={item} />
+        </form>
+      </AdminShell>
+    );
+  }
 
   if (kind === "post") {
     const [post, posts] = await Promise.all([

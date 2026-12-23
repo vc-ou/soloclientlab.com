@@ -351,4 +351,39 @@ create index if not exists idx_trial_events_product_slug on trial_events (produc
 create index if not exists idx_trial_events_event_type on trial_events (event_type);
 create index if not exists idx_trial_events_created_at on trial_events (created_at desc);
 create index if not exists idx_error_logs_created_at on error_logs (created_at desc);
+
+create table if not exists series (
+  id text primary key,
+  code text not null unique,
+  name text not null,
+  description text,
+  sort_order integer not null default 0,
+  status text not null default 'active',
+  created_at timestamptz not null,
+  updated_at timestamptz not null
+);
+
+create table if not exists records (
+  id text primary key,
+  date date not null,
+  series_id text not null references series(id),
+  title text,
+  scene text not null,
+  stuck text not null,
+  change text not null,
+  result text not null,
+  wrong_call text not null,
+  tool_link text,
+  status text not null,
+  slug text not null unique,
+  created_at timestamptz not null,
+  updated_at timestamptz not null
+);
+
+alter table products add column if not exists origin_record text;
+
+create index if not exists idx_records_date on records (date desc);
+create index if not exists idx_records_series_id on records (series_id);
+create index if not exists idx_records_status on records (status);
+create index if not exists idx_series_sort_order on series (sort_order);
 `;

@@ -18,6 +18,8 @@ import type {
   ProductLicenseKey,
   ProductPayment,
   ProductTrial,
+  SceneRecord,
+  Series,
   Resource,
   Subscriber,
   TrialEvent,
@@ -30,6 +32,8 @@ export type DemandRow = Omit<Demand, "tags"> & {
 
 export type PostRow = Post;
 export type ProductRow = Product;
+export type SeriesRow = Series;
+export type RecordRow = Omit<SceneRecord, "date"> & { date: string | Date };
 
 export type PostEventRow = PostEvent;
 export type FeedbackRow = FeedbackEntry;

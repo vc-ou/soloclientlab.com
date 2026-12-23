@@ -15,8 +15,8 @@ export function SiteHeader() {
         </Link>
         <HeaderNav />
         <ThemeToggle />
-        <Link href="/research" className="button primary header-explore" prefetch={false}>
-          Browse case files <span aria-hidden="true">→</span>
+        <Link href="/#subscribe" className="button primary header-explore" prefetch={false}>
+          Subscribe <span aria-hidden="true">→</span>
         </Link>
       </div>
     </header>

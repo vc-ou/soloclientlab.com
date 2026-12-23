@@ -11,6 +11,8 @@ import type {
   ProductLicenseKey,
   ProductPayment,
   ProductTrial,
+  SceneRecord,
+  Series,
   Resource,
   Subscriber,
   TrialEvent,
@@ -29,6 +31,8 @@ import type {
   ProductPaymentRow,
   ProductRow,
   ProductTrialRow,
+  RecordRow,
+  SeriesRow,
   TrialEventRow
 } from "./types";
 
@@ -78,6 +82,26 @@ export function mapProductRow(row: ProductRow): Product {
     ...row,
     features: row.features ?? [],
     published_at: toIsoString(row.published_at),
+    created_at: new Date(row.created_at).toISOString(),
+    updated_at: new Date(row.updated_at).toISOString()
+  };
+}
+
+export function mapSeriesRow(row: SeriesRow): Series {
+  return {
+    ...row,
+    created_at: new Date(row.created_at).toISOString(),
+    updated_at: new Date(row.updated_at).toISOString()
+  };
+}
+
+export function mapRecordRow(row: RecordRow): SceneRecord {
+  const dateValue = row.date instanceof Date
+    ? row.date.toISOString().slice(0, 10)
+    : String(row.date).slice(0, 10);
+  return {
+    ...row,
+    date: dateValue,
     created_at: new Date(row.created_at).toISOString(),
     updated_at: new Date(row.updated_at).toISOString()
   };

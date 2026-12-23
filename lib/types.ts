@@ -1,3 +1,5 @@
+import type { SceneRecord, Series } from "./record-types";
+
 export type TopicTag =
   | "manufacturing_social_lead_discovery"
   | "workflow_signal_research"
@@ -151,6 +153,7 @@ export type Product = {
   status: ProductStatus;
   seo_title?: string;
   seo_description?: string;
+  origin_record?: string;
   published_at?: string;
   created_at: string;
   updated_at: string;
@@ -160,6 +163,8 @@ export type ProductFeature = {
   title: string;
   body?: string;
 };
+
+export type { SeriesStatus, RecordStatus, Series, SceneRecord, RecordWithSeries } from "./record-types";
 
 export type Subscriber = {
   id: string;
@@ -359,6 +364,8 @@ export type Database = {
   product_license_keys: ProductLicenseKey[];
   product_license_activations: ProductLicenseActivation[];
   trial_events: TrialEvent[];
+  series?: Series[];
+  records?: SceneRecord[];
 };
 
 export type ActionState = {

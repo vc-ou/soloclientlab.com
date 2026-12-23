@@ -1,178 +1,132 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublicPosts } from "@/lib/domains/content";
-import { labelForTopic } from "@/lib/format";
+import { RecordCard } from "@/components/record-card";
+import { SubscribeForm } from "@/components/subscribe-form";
+import { ToolOrigin } from "@/components/tool-origin";
+import { getPublicProducts } from "@/lib/domains/catalog";
+import { getPublicRecords, getPublicSeries } from "@/lib/domains/records";
+import { hasNumber } from "@/lib/record-validation";
+import type { RecordWithSeries } from "@/lib/types";
 
-const leadRadarProductHref = "/products/leadradar";
-const homeTitle = "Scene Fixes & Listing Autopsies — Where Work Gets Stuck | SoloClientLab";
+const homeTitle = "One scene at a time — real records, numbers, and wrong calls | SoloClientLab";
 const homeDescription =
-  "One real scene at a time — where it's stuck, what to change first, and what actually happened. Series 01: Listing Autopsy, with the numbers behind every call.";
+  "A public record stream: where a real scene got stuck, the one thing I changed, what the numbers did, and where my judgment was wrong.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: homeTitle
-  },
+  title: { absolute: homeTitle },
   description: homeDescription,
-  alternates: {
-    canonical: "/"
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title: homeTitle,
     description: homeDescription,
     url: "/",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "SoloClientLab scene fix case file preview"
-      }
-    ]
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SoloClientLab record stream preview" }]
   },
-  twitter: {
-    card: "summary_large_image",
-    title: homeTitle,
-    description: homeDescription,
-    images: ["/opengraph-image"]
-  }
+  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: ["/opengraph-image"] }
 };
 
-function ProductWindow({ compact = false }: { compact?: boolean }) {
-  const signals = compact
-    ? [
-        ["Prototype quote requested", "Source language captured with context"],
-        ["Supplier recommendation needed", "Matched to a saved buying pattern"]
-      ]
-    : [
-        ["Looking for a small-batch CNC partner", "Public thread · 2h ago · request for quote"],
-        ["Need a faster way to source anodized parts", "Forum reply · Yesterday · vendor search"],
-        ["Comparing lead times for prototype work", "Community post · 2d ago · follow-up"]
-      ];
-
-  return (
-    <div className={`scl-product-window${compact ? " is-compact" : ""}`} aria-label="LeadRadar sample workflow preview">
-      <div className="scl-window-bar">
-        <div className="scl-window-dots" aria-hidden="true"><i /><i /><i /></div>
-        <div className="scl-window-label">{compact ? "LEADRADAR" : "SAMPLE DATA · LEADRADAR"}</div>
-      </div>
-      <div className="scl-window-body">
-        <div className="scl-app-top">
-          <span className="scl-app-name">{compact ? "Review queue" : "Buying signals"}</span>
-          <span className="scl-app-action">{compact ? "Export" : "Review queue ↗"}</span>
-        </div>
-        {!compact ? (
-          <div className="scl-metrics">
-            <div><small>NEW SIGNALS</small><strong>18</strong></div>
-            <div><small>HIGH INTENT</small><strong>06</strong></div>
-            <div><small>TO REVIEW</small><strong>12</strong></div>
-          </div>
-        ) : null}
-        <div className="scl-signal-list">
-          {signals.map(([title, detail], index) => (
-            <div className="scl-signal" key={title}>
-              <span className="scl-signal-dot" />
-              <div><h3>{title}</h3><p>{detail}</p></div>
-              {!compact ? <span className="scl-signal-tag">{["HIGH", "NEW", "REVIEW"][index]}</span> : null}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+/** 首屏规则（§6.1）：日期、数字、Wrong call 三者缺一不放首屏。 */
+function qualifiesForFirstScreen(record: RecordWithSeries) {
+  return Boolean(record.date) && Boolean(record.wrong_call?.trim()) &&
+    (hasNumber(record.result) || hasNumber(record.scene));
 }
 
-export default async function HomePage() {
-  const posts = await getPublicPosts();
-  // 专注点改为「商品拆解」（listing autopsy）后，首页卡片不再需要按旧主题优先排序，
-  // 直接取最新即可：读者关心的是最近判了什么，不是题材归属。
-  const guideCards = posts.slice(0, 3).map((post) => ({
-    meta: `${labelForTopic(post.topic_tag)} · ${post.read_time ?? "6 min read"}`,
-    title: post.title,
-    summary: post.summary ?? "",
-    href: `/research/${post.slug}`
-  }));
+type HomePageProps = {
+  searchParams: Promise<{ series?: string }>;
+};
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const { series } = await searchParams;
+  const activeSeries = series?.trim() || "all";
+
+  const [allRecords, allSeries, products] = await Promise.all([
+    getPublicRecords(),
+    getPublicSeries(),
+    getPublicProducts()
+  ]);
+
+  const records = activeSeries === "all"
+    ? allRecords
+    : allRecords.filter((record) => record.series_code === activeSeries);
+  const firstRecord = records.find(qualifiesForFirstScreen) ?? null;
+  const streamRecords = firstRecord
+    ? records.filter((record) => record.id !== firstRecord.id)
+    : records;
 
   return (
-    <div className="home-reference" id="top">
-      <section className="scl-hero container">
-        <div className="scl-hero-copy">
-          <div className="scl-mono">SoloClientLab · Scene fixes · Series 01: Listing Autopsy</div>
-          <h1>Why a product doesn&apos;t sell — and what to change first.</h1>
-          <p>I start with one real scene, find the single step where it's stuck, change one thing, and write down what actually happened — including where my judgment was wrong. Series 01 is Listing Autopsy: real products priced against a 20-item benchmark.</p>
-          <div className="scl-actions">
-            <Link className="button primary" href="/research" prefetch={false}>Browse case files <span aria-hidden="true">→</span></Link>
-            <Link className="button secondary" href="/about" prefetch={false}>See the method <span aria-hidden="true">→</span></Link>
+    <div className="scl-record-home" id="top">
+      <section className="scl-record-head container">
+        <div className="scl-mono">Record stream · Series 01: Listing Autopsy</div>
+        <h1>One scene at a time.</h1>
+        <p>Where it got stuck, what I changed, what actually happened — including the calls I got wrong.</p>
+      </section>
+
+      <nav className="scl-series-nav container" aria-label="Series 筛选">
+        <Link href="/" prefetch={false} className={`scl-series-link${activeSeries === "all" ? " is-active" : ""}`} aria-current={activeSeries === "all" ? "page" : undefined}>
+          All records
+        </Link>
+        {allSeries.map((item) => (
+          <Link
+            key={item.id}
+            href={`/?series=${encodeURIComponent(item.code)}`}
+            prefetch={false}
+            className={`scl-series-link${activeSeries === item.code ? " is-active" : ""}`}
+            aria-current={activeSeries === item.code ? "page" : undefined}
+          >
+            {item.code} · {item.name}
+          </Link>
+        ))}
+      </nav>
+
+      <section className="scl-record-stream container" aria-label="记录流">
+        {firstRecord ? (
+          <div className="scl-record-first">
+            <div className="scl-mono">LATEST RECORD</div>
+            <RecordCard record={firstRecord} firstScreen />
+            <SubscribeForm sourcePage="record-first" sourceType="home" label="Subscribe to new records" />
           </div>
-          <div className="scl-microcopy">Real scenes. Real numbers. Including the calls I got wrong.</div>
-        </div>
-        <ProductWindow />
-      </section>
+        ) : null}
 
-      <div className="scl-trust container">
-        <div><b>01</b> One scene at a time</div>
-        <div><b>02</b> Numbers before opinions</div>
-        <div><b>03</b> Wrong calls stay published</div>
-      </div>
-
-      <section className="scl-section container" id="leadradar">
-        <div className="scl-section-heading">
-          <div><div className="scl-mono">Tools from the case files</div><h2>The tool came after the judgment.</h2></div>
-          <p>When one stuck step keeps repeating, I build the smallest thing that removes it. No pretend launch dates.</p>
-        </div>
-        <div className="scl-featured">
-          <div>
-            <h3>Find useful demand signals before they disappear.</h3>
-            <p>Turn scattered public conversations into a reviewable list of opportunities, so you can decide what deserves a follow-up.</p>
-            <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See the tool behind the case files <span aria-hidden="true">→</span></Link>
+        {streamRecords.length ? (
+          <div className="scl-record-rest">
+            {streamRecords.map((record) => <RecordCard record={record} key={record.id} />)}
           </div>
-          <ProductWindow compact />
-        </div>
-      </section>
+        ) : null}
 
-      <section className="scl-section container" id="about">
-        <div className="scl-section-heading">
-          <div><div className="scl-mono">The method · four moves</div><h2>One real scene, one stuck step, one change.</h2></div>
-          <p>Every case file follows the same four moves. The tools come after the judgment — never before.</p>
-        </div>
-        <div className="scl-problem-list">
-          {[
-            ["Spot the stuck step", "Isolate the single bottleneck in a real workflow — no broad \"growth\" advice."],
-            ["Make one change", "Test the smallest possible fix: a pricing tweak, a filter rule, or a one-page script."],
-            ["Publish the blind spot", "Write down where the judgment could be wrong before seeing the outcome."],
-            ["Verify with numbers", "Track real metrics; turn repeated fixes into lightweight tools."]
-          ].map(([title, body], index) => (
-            <div className="scl-problem" key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="scl-section container" id="guides">
-        <div className="scl-section-heading scl-guides-heading">
-          <div><div className="scl-mono">Autopsies &amp; notes</div><h2>What I got right, and what I got wrong.</h2></div>
-          <Link className="button secondary" href="/research" prefetch={false}>Browse all writing <span aria-hidden="true">→</span></Link>
-        </div>
-        {guideCards.length ? (
-          <div className="scl-guide-grid">
-            {guideCards.map((guide) => (
-              <Link className="scl-guide" href={guide.href} key={guide.href} prefetch={false}>
-                <div className="scl-mono">{guide.meta}</div>
-                <h3>{guide.title}</h3>
-                <p>{guide.summary}</p>
-                <div className="scl-guide-meta">PRACTICAL GUIDE →</div>
-              </Link>
-            ))}
+        {!records.length ? (
+          <div className="scl-record-empty" role="status">
+            <p>当前筛选下没有已发布的记录。</p>
+            <Link href="/" prefetch={false}>清除筛选 · 显示全部</Link>
           </div>
         ) : null}
       </section>
 
-      <section className="scl-closing container">
-        <div className="scl-mono">Start small</div>
-        <h2>Start with one scene.</h2>
-        <p>Pick a stuck step, change one thing, and record what happened. Use the tool only where it earns its place.</p>
-        <Link className="button primary" href={leadRadarProductHref} prefetch={false}>See the tool behind the case files <span aria-hidden="true">→</span></Link>
+      <section className="scl-tools-section container" id="tools">
+        <div className="scl-mono">Tools · 下移到记录流之后</div>
+        <h2>Tools that came after the judgment</h2>
+        <div className="scl-tool-grid">
+          {products.map((product) => (
+            <article className="scl-tool-card" key={product.id}>
+              <h3>{product.name}</h3>
+              <p>{product.short_description ?? product.promise ?? ""}</p>
+              <ToolOrigin originRecord={product.origin_record} />
+              <Link href={`/products/${product.slug}`} prefetch={false}>See the tool →</Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="scl-about-section container" id="about">
+        <div className="scl-mono">About</div>
+        <p>我一个人做这些记录。判断可能错，错了会写在上面。</p>
+        <Link href="/about" prefetch={false}>More about the method →</Link>
+      </section>
+
+      <section className="scl-closing container" id="subscribe">
+        <div className="scl-mono">Subscribe</div>
+        <h2>Get new records by email.</h2>
+        <SubscribeForm sourcePage="home-bottom" sourceType="home" />
       </section>
     </div>
   );

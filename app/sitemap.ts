@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublicPosts } from "@/lib/domains/content";
 import { getPublicProducts } from "@/lib/domains/catalog";
+import { getPublicRecords } from "@/lib/domains/records";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.soloclientlab.com";
 const staticLastModified = {
@@ -30,7 +31,9 @@ function latestDateOnly(values: Array<string | null | undefined>, fallback: stri
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, products] = await Promise.all([getPublicPosts(), getPublicProducts()]);
+  const [posts, products, records] = await Promise.all([
+    getPublicPosts(), getPublicProducts(), getPublicRecords()
+  ]);
 
   // lastmod 必须反映真实最后修改时间：写死的日期会让 Google 逐渐不信任整份 sitemap。
   const researchLastModified = latestDateOnly(
@@ -41,8 +44,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     products.map((product) => product.updated_at ?? product.published_at),
     staticLastModified.products
   );
+  const recordsLastModified = latestDateOnly(
+    records.map((record) => record.updated_at),
+    staticLastModified.home
+  );
   const siteLastModified = latestDateOnly(
-    [researchLastModified, productsLastModified],
+    [researchLastModified, productsLastModified, recordsLastModified],
     staticLastModified.home
   );
   const leadRadarLastModified = latestDateOnly(
@@ -109,5 +116,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: product.slug === "leadradar" ? 0.95 : 0.8
   }));
 
-  return [...staticPages, ...productPages, ...postPages];
+  const recordPages: MetadataRoute.Sitemap = records.map((record) => ({
+    url: `${siteUrl}/records/${record.slug}`,
+    lastModified: record.updated_at ?? record.date,
+    changeFrequency: "monthly",
+    priority: 0.85
+  }));
+
+  return [...staticPages, ...productPages, ...recordPages, ...postPages];
 }

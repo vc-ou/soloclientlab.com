@@ -6,6 +6,7 @@ export * from "./access";
 export * from "./checkout";
 export * from "./admin-auth";
 export * from "./admin-content";
+export * from "./admin-records";
 export * from "./admin-catalog";
 export * from "./admin-leads";
 export * from "./license";

@@ -63,7 +63,9 @@ export async function readLocalDb(): Promise<Database> {
     trial_events: (parsed.trial_events ?? []).map((event) => ({
       ...event,
       metadata: event.metadata ?? {}
-    }))
+    })),
+    series: parsed.series ?? [],
+    records: parsed.records ?? []
   };
 }
 
@@ -97,7 +99,9 @@ export function createInMemoryFallbackDb(): Database {
     product_license_keys: [],
     product_license_activations: [],
     leadradar_configs: [],
-    trial_events: []
+    trial_events: [],
+    series: [],
+    records: []
   };
 }
 

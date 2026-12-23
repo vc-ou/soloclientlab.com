@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { href: "/research", label: "Case Files" },
-  { href: "/products", label: "Tools" },
+  { href: "/?series=S01", label: "Series 01" },
+  { href: "/?series=S02", label: "Series 02" },
+  { href: "/#tools", label: "Tools" },
   { href: "/about", label: "About" }
 ] as const;
 

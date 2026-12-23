@@ -148,7 +148,7 @@ export async function saveProduct(
           insert into products (
             id, slug, name, short_description, hero_title, hero_description, audience,
             problem, promise, landing_page_url, features, delivery_mode, development_status, price_cents, currency,
-            payment_enabled, status, seo_title, seo_description, published_at,
+            payment_enabled, status, seo_title, seo_description, origin_record, published_at,
             created_at, updated_at
           ) values (
             ${input.id}, ${input.slug}, ${input.name}, ${input.short_description ?? null},
@@ -157,7 +157,7 @@ export async function saveProduct(
             ${sql.json(input.features ?? [])}, ${input.delivery_mode},
             ${input.development_status}, ${input.price_cents}, ${input.currency},
             ${input.payment_enabled}, ${input.status}, ${input.seo_title ?? null},
-            ${input.seo_description ?? null}, ${publishedAt}, ${now}, ${now}
+            ${input.seo_description ?? null}, ${input.origin_record ?? null}, ${publishedAt}, ${now}, ${now}
           )
         `;
       }
@@ -183,6 +183,7 @@ export async function saveProduct(
           status = ${input.status},
           seo_title = ${input.seo_title ?? null},
           seo_description = ${input.seo_description ?? null},
+          origin_record = ${input.origin_record ?? null},
           published_at = ${publishedAt},
           updated_at = ${now}
         where id = ${input.id}
@@ -192,7 +193,7 @@ export async function saveProduct(
         insert into products (
           id, slug, name, short_description, hero_title, hero_description, audience,
           problem, promise, landing_page_url, features, delivery_mode, development_status, price_cents, currency,
-          payment_enabled, status, seo_title, seo_description, published_at,
+          payment_enabled, status, seo_title, seo_description, origin_record, published_at,
           created_at, updated_at
         ) values (
           ${randomUUID()}, ${input.slug}, ${input.name}, ${input.short_description ?? null},
@@ -200,7 +201,7 @@ export async function saveProduct(
           ${input.problem ?? null}, ${input.promise ?? null}, ${input.landing_page_url ?? null},
           ${sql.json(input.features ?? [])}, ${input.delivery_mode}, ${input.development_status},
           ${input.price_cents}, ${input.currency}, ${input.payment_enabled}, ${input.status},
-          ${input.seo_title ?? null}, ${input.seo_description ?? null}, ${publishedAt},
+          ${input.seo_title ?? null}, ${input.seo_description ?? null}, ${input.origin_record ?? null}, ${publishedAt},
           ${now}, ${now}
         )
       `;
@@ -243,6 +244,7 @@ export async function saveProduct(
       status: input.status,
       seo_title: input.seo_title,
       seo_description: input.seo_description,
+      origin_record: input.origin_record,
       published_at: input.status === "published" ? input.published_at ?? now : input.published_at,
       created_at: now,
       updated_at: now
