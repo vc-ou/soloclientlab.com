@@ -1,20 +1,21 @@
 /* 站点样式 第 1/5 段（按顺序导入，级联顺序与原 globals.css 一致） */
+/* 档案纸色（§6.3）：全站顶栏 / 页脚 / 主行动统一口径 */
 :root {
-  --bg: #f7f5ef;
-  --paper: #f7f5ef;
+  --bg: #f9f8f4;
+  --paper: #ffffff;
   --surface: #ffffff;
   --surface-strong: #ffffff;
-  --surface-muted: #f0eee7;
-  --ink: #181a1f;
-  --text: #30343b;
-  --muted: #666c76;
-  --line: #dedbd2;
-  --line-strong: #cbc7bd;
+  --surface-muted: #f3f1e9;
+  --ink: #15171a;
+  --text: #15171a;
+  --muted: #4a5b66;
+  --line: #e2ddca;
+  --line-strong: #d5cfb8;
   --primary: #2156f3;
   --primary-dark: #1743c7;
   --primary-soft: #e8eeff;
-  --accent: #ffb84d;
-  --success: #177a55;
+  --accent: #faa634;
+  --success: #0f7a5a;
   --shadow: 0 18px 45px rgb(24 26 31 / 0.1);
   --shadow-soft: 0 10px 30px rgb(24 26 31 / 0.06);
   --radius-lg: 20px;
@@ -100,13 +101,13 @@ button {
 }
 
 .button.primary {
-  background: var(--primary);
-  color: white;
+  background: var(--accent);
+  color: #15171a;
   box-shadow: none;
 }
 
 .button.primary:hover {
-  background: var(--primary-dark);
+  background: #e89623;
 }
 
 .button.secondary,

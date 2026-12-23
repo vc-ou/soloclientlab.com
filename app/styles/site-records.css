@@ -149,6 +149,29 @@
   padding-top: 26px;
   border-top: 1px solid var(--scl-line);
 }
+/* 覆盖 site-05.css 的深色大块与装饰圆，统一到 §6.3 档案纸色 */
+.scl-record-home .scl-closing {
+  position: static;
+  overflow: visible;
+  margin: 44px auto 0;
+  padding: 26px 0 0;
+  background: transparent;
+  color: var(--scl-ink);
+}
+.scl-record-home .scl-closing::after { display: none; }
+.scl-record-home .scl-closing h2,
+.scl-record-home .scl-closing .scl-mono { color: inherit; }
+.scl-record-home .scl-closing p { color: var(--scl-muted); max-width: none; }
+/* 主行动按钮用 §6.3 琥珀强调色，替换旧主题蓝 */
+.scl-record-home .button.primary,
+.scl-record-page .button.primary {
+  background: var(--scl-accent);
+  color: var(--scl-ink);
+  border-color: var(--scl-accent);
+  box-shadow: none;
+}
+.scl-record-home .button.primary:hover,
+.scl-record-page .button.primary:hover { filter: brightness(0.94); }
 .scl-tools-section h2,
 .scl-closing h2 { font-size: 22px; margin: 6px 0 16px; }
 .scl-tool-grid {

@@ -93,7 +93,7 @@
   top: auto;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--bg);
   backdrop-filter: none;
 }
 
@@ -542,7 +542,7 @@ a.scl-guide:hover {
 .site-footer {
   margin-top: 0;
   border-top: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .footer-shell {

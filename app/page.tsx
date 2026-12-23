@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: ["/opengraph-image"] }
 };
 
+/** 与商品详情页一致：去掉商品名里的中文括注，避免英文站出现中英混杂。 */
+function displayProductName(name: string) {
+  return name.split(/[（(]/)[0].trim();
+}
+
 /** 首屏规则（§6.1）：日期、数字、Wrong call 三者缺一不放首屏。 */
 function qualifiesForFirstScreen(record: RecordWithSeries) {
   return Boolean(record.date) && Boolean(record.wrong_call?.trim()) &&
@@ -62,7 +67,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <p>Where it got stuck, what I changed, what actually happened — including the calls I got wrong.</p>
       </section>
 
-      <nav className="scl-series-nav container" aria-label="Series 筛选">
+      <nav className="scl-series-nav container" aria-label="Filter by series">
         <Link href="/" prefetch={false} className={`scl-series-link${activeSeries === "all" ? " is-active" : ""}`} aria-current={activeSeries === "all" ? "page" : undefined}>
           All records
         </Link>
@@ -79,10 +84,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         ))}
       </nav>
 
-      <section className="scl-record-stream container" aria-label="记录流">
+      <section className="scl-record-stream container" aria-label="Record stream">
         {firstRecord ? (
           <div className="scl-record-first">
-            <div className="scl-mono">LATEST RECORD</div>
+            <div className="scl-mono">Latest record</div>
             <RecordCard record={firstRecord} firstScreen />
             <SubscribeForm sourcePage="record-first" sourceType="home" label="Subscribe to new records" />
           </div>
@@ -96,19 +101,19 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
         {!records.length ? (
           <div className="scl-record-empty" role="status">
-            <p>当前筛选下没有已发布的记录。</p>
-            <Link href="/" prefetch={false}>清除筛选 · 显示全部</Link>
+            <p>No published records match this filter.</p>
+            <Link href="/" prefetch={false}>Clear filter · show all</Link>
           </div>
         ) : null}
       </section>
 
       <section className="scl-tools-section container" id="tools">
-        <div className="scl-mono">Tools · 下移到记录流之后</div>
+        <div className="scl-mono">Tools</div>
         <h2>Tools that came after the judgment</h2>
         <div className="scl-tool-grid">
           {products.map((product) => (
             <article className="scl-tool-card" key={product.id}>
-              <h3>{product.name}</h3>
+              <h3>{displayProductName(product.name)}</h3>
               <p>{product.short_description ?? product.promise ?? ""}</p>
               <ToolOrigin originRecord={product.origin_record} />
               <Link href={`/products/${product.slug}`} prefetch={false}>See the tool →</Link>
@@ -119,7 +124,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
       <section className="scl-about-section container" id="about">
         <div className="scl-mono">About</div>
-        <p>我一个人做这些记录。判断可能错，错了会写在上面。</p>
+        <p>I keep these records myself. My judgment can be wrong — when it is, I leave it published.</p>
         <Link href="/about" prefetch={false}>More about the method →</Link>
       </section>
 
