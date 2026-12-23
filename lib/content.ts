@@ -100,6 +100,36 @@ export const waitlistProjects = {
     ],
     whoThisIsFor:
       "B2B service businesses, custom manufacturing teams, and operators using TikTok or short-form video comments to spot overseas demand before it becomes a formal inquiry."
+  },
+  "security-deposit-demand-letter": {
+    slug: "security-deposit-demand-letter",
+    name: "Deposit Rule Checker and Line-by-Line Rebuttal",
+    headline: "Deposit Rule Checker and Rebuttal: updates and access",
+    subtitle:
+      "Tell me your state, the amount the landlord kept, and where you are stuck. Leave your email if you want to hear when the checker adds verified state deposit deadlines and notice rules.",
+    fitItems: [
+      {
+        title: "The deduction list is still sitting there",
+        body: "You disagree with the charges but have not sent a written response yet."
+      },
+      {
+        title: "You are not sure what your state requires",
+        body: "Whether a deposit deadline or notice rule has been checked against the official statute, and what to do about it."
+      },
+      {
+        title: "You would rather send it yourself",
+        body: "You want a rebuttal and a next-step list you can act on without hiring anyone."
+      }
+    ],
+    outcomeItems: [
+      "See whether your state's deposit deadline or notice rule has been checked against the official statute",
+      "Dispute each deduction line by line",
+      "Work through an evidence checklist before mailing",
+      "Get a next-step list: mail it yourself, legal aid, small claims court",
+      "Copy or download a dispute letter and follow-up letter as byproducts"
+    ],
+    whoThisIsFor:
+      "US renters who moved out, disagree with a landlord's deposit deductions, and want to check the rule and answer each charge themselves."
   }
 } as const;
 

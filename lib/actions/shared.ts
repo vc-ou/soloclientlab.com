@@ -29,7 +29,11 @@ export const waitlistSchema = z.object({
   source_page: z.string().optional(),
   post_slug: z.string().optional(),
   interest_tag: z.string().optional(),
-  note: z.string().optional()
+  note: z.string().optional(),
+  // 仅 security-deposit-demand-letter 使用（见 lib/deposit-waitlist.ts）；其他 slug 不传
+  state: z.string().optional(),
+  amount: z.string().optional(),
+  stuck_step: z.string().optional()
 });
 
 

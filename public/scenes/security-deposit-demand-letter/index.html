@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit Rule Checker: Check Your State's Rule, Dispute Each Charge | SoloClientLab</title>
+<meta name="description" content="Check whether your state's deposit deadline has been verified against the official statute, dispute each deduction line by line, and get a next-step list you do yourself. Runs in your browser.">
+<style>
+  :root { --ink:#1a1a1a; --muted:#5a5a5a; --line:#d9d6cf; --bg:#faf8f4; --card:#ffffff; --accent:#1f5f4f; --accent-ink:#ffffff; --warn:#8a3b12; --ok:#1f5f4f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.top { padding: 6px 0 10px; }
+  .eyebrow { margin:0 0 6px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size: 27px; line-height:1.25; margin: 0 0 8px; }
+  .sub { margin:0 0 10px; color:var(--muted); font-size:16px; }
+  .boundary { margin:0 0 12px; padding:10px 12px; background:#fff3e6; border:1px solid #f0d2b0; border-radius:8px; font-size:14px; color:#5c3410; }
+  a.herobtn { display:inline-block; text-decoration:none; background:var(--accent); border:1px solid var(--accent); color:#fff; font-weight:600; padding:10px 14px; border-radius:8px; font-size:16px; }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:14px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  h3 { font-size:16px; margin:0 0 8px; }
+  label.fld { display:block; margin-bottom:10px; font-size:14px; }
+  label.fld > span { display:block; margin-bottom:4px; font-weight:600; }
+  input[type=text], input[type=number], input[type=date], select { width:100%; font:16px/1.4 inherit; padding:9px 10px; border:1px solid #bcb8ae; border-radius:8px; background:#fff; color:var(--ink); }
+  .hint { font-size:13px; color:var(--muted); margin:4px 0 0; }
+  .row { border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; background:#fcfbf8; }
+  .row .rowtop { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .row .rownum { font-size:13px; font-weight:600; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+  .rebuttal { margin-top:8px; padding:8px 10px; background:#eef4f1; border:1px solid #cfe0d8; border-radius:8px; font-size:14px; }
+  .rebuttal .rlabel { font-weight:600; display:block; color:var(--accent); }
+  .lawrow { padding:10px 0; border-top:1px solid var(--line); }
+  .lawrow:first-of-type { border-top:none; }
+  .lawrow h3 { margin-bottom:4px; }
+  .lawrow p { margin:4px 0; }
+  .lawrow ul { margin:4px 0; padding-left:20px; }
+  button { font:16px/1.3 inherit; border-radius:8px; border:1px solid #bcb8ae; background:#fff; color:var(--ink); padding:9px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600; }
+  button.linkbtn { border:none; background:none; color:var(--accent); padding:4px 0; text-decoration:underline; }
+  button.remove { font-size:13px; padding:4px 8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .error { margin-top:10px; padding:10px 12px; border:1px solid #e0b48f; background:#fff1e6; color:var(--warn); border-radius:8px; font-size:14px; }
+  .error a { color:var(--warn); }
+  .out { margin-top:14px; }
+  .out .block { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:12px; }
+  .out .block .bhead { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  pre.doc { white-space: pre-wrap; word-break: break-word; background:#fcfbf8; border:1px solid var(--line); border-radius:8px; padding:12px; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin:0; }
+  ul.rebuttal-summary { list-style:none; padding:0; margin:0; }
+  ul.rebuttal-summary li { margin-bottom:8px; }
+  ol.nextsteps { list-style:none; padding:0; margin:0; }
+  ol.nextsteps li { margin-bottom:12px; }
+  ol.nextsteps .nswrap { display:flex; gap:8px; align-items:flex-start; }
+  ol.nextsteps input { margin-top:4px; width:18px; height:18px; flex:none; }
+  ol.nextsteps .nstitle { font-weight:600; }
+  ol.nextsteps .nsyou { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+  ul.checklist { list-style:none; padding:0; margin:0; }
+  ul.checklist li { margin-bottom:8px; }
+  ul.checklist label { display:flex; gap:8px; align-items:flex-start; font-size:15px; }
+  ul.checklist input { margin-top:4px; width:18px; height:18px; flex:none; }
+  table.states { width:100%; border-collapse:collapse; font-size:13px; }
+  table.states th, table.states td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  table.states th { background:#f3f0ea; font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  .muted { color: var(--muted); }
+  ol.timeline { padding-left:20px; margin:0; }
+  ol.timeline li { margin-bottom:10px; }
+  footer { margin-top:20px; font-size:13px; color:var(--muted); }
+  footer p { margin: 6px 0; }
+  .toast { font-size:13px; color:var(--ok); margin-left:6px; }
+  .hidden { display:none; }
+  @media print {
+    body { background:#fff; }
+    .wrap { max-width: none; padding: 0; }
+    header.top .boundary, header.top .sub, header.top .eyebrow, header.top .herobtn, section.card, .actions, .error, footer .noprint, #blk-rebuttal, #blk-next, #stateTableWrap, .byhead { display: none !important; }
+    .out .block { border:none; padding: 0 0 16px; break-inside: avoid-page; }
+    .out .block .bhead button { display:none; }
+    pre.doc { border:none; background:#fff; padding:0; font-size:12pt; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">Free one-page tool</p>
+    <h1>Check your state's deposit rule. Dispute each charge line by line.</h1>
+    <p class="sub">Pick your state to see what has been checked against the official statute, then answer each deposit deduction from your landlord, one by one.</p>
+    <p class="boundary">You mail it yourself. We don't mail, call, or file anything for you.</p>
+    <p><a class="herobtn" href="#step1">Check my state's rule</a></p>
+  </header>
+
+  <section class="card" id="step1" aria-labelledby="step1h">
+    <h2 id="step1h">Step 1 — Your state</h2>
+    <label class="fld" for="state"><span>State</span>
+      <select id="state">
+        <option value="">Select your state</option>
+      </select>
+    </label>
+    <div class="grid2">
+      <label class="fld" for="received"><span>Date you received the deduction list (optional)</span>
+        <input type="date" id="received">
+      </label>
+      <label class="fld" for="replydays"><span>Reply-by date you give the landlord (days)</span>
+        <input type="number" id="replydays" value="14" min="1" max="120" step="1" inputmode="numeric">
+      </label>
+    </div>
+    <p class="hint">A deadline you set in your letter — not a legal deadline.</p>
+  </section>
+
+  <section class="card hidden" id="step2" aria-labelledby="step2h">
+    <h2 id="step2h">Step 2 — What your state's law says</h2>
+    <div class="lawrow">
+      <h3>Deposit deadline</h3>
+      <div id="lawDeadline"></div>
+    </div>
+    <div class="lawrow">
+      <h3>Notice requirement</h3>
+      <div id="lawNotice"></div>
+    </div>
+    <p class="hint">Checked against the official statute only where a citation is shown. Everything else is left blank on purpose.</p>
+    <div id="stateTableWrap" style="margin-top:12px">
+      <h3>States checked against the official statute</h3>
+      <div class="tablewrap">
+        <table class="states" id="stateTable">
+          <thead>
+            <tr><th>State</th><th>Deposit deadline</th><th>Notice requirement</th><th>Statute</th><th>Checked</th></tr>
+          </thead>
+          <tbody id="stateTbody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="fallbackNote">All other states: not checked against the official statute yet — no days are shown. Contact your local legal aid office before relying on a deadline.</p>
+    </div>
+  </section>
+
+  <section class="card" id="step3" aria-labelledby="step3h">
+    <h2 id="step3h">Step 3 — Dispute each deduction, line by line</h2>
+    <div id="rows"></div>
+    <button type="button" class="primary" id="addrow">+ Add another deduction</button>
+
+    <div style="margin-top:16px">
+      <h3>Evidence checklist</h3>
+      <ul class="checklist" id="checklistList"></ul>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="actions">
+        <button type="button" class="primary" id="build">Show my rebuttal and next steps</button>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <section class="out hidden" id="outputs" aria-live="polite">
+    <div class="block" id="blk-rebuttal">
+      <h2>Your rebuttal</h2>
+      <ul class="rebuttal-summary" id="rebuttalSummary"></ul>
+    </div>
+
+    <div class="block" id="blk-next">
+      <h2>Step 4 — Your next steps</h2>
+      <ol class="nextsteps" id="nextStepsList"></ol>
+    </div>
+
+    <div class="block" id="byproducts">
+      <h2 class="byhead">Byproducts — copy, download or print</h2>
+      <div class="bhead"><h3>Your dispute letter</h3><button type="button" class="linkbtn" data-copy="letter">Copy</button></div>
+      <pre class="doc" id="letterText"></pre>
+      <div class="bhead" style="margin-top:14px"><h3>Follow-up letter</h3><button type="button" class="linkbtn" data-copy="followup">Copy</button></div>
+      <pre class="doc" id="followupText"></pre>
+      <h3 style="margin-top:14px">Your timeline</h3>
+      <ol class="timeline" id="timelineList"></ol>
+      <div class="actions">
+        <button type="button" id="copyAll">Copy</button>
+        <button type="button" id="downloadTxt">Download .txt</button>
+        <button type="button" id="printPdf">Print / Save as PDF</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>You mail it yourself. We don't mail, call, or file anything for you.</p>
+    <p>We don't call your landlord or follow up for you. You send everything yourself.</p>
+    <p>General information and a template, not legal advice. No outcome is guaranteed.</p>
+    <p>Everything stays in your browser. Nothing you type is uploaded or saved.</p>
+    <p class="noprint">Questions or something broken? <a href="mailto:soloclientlab.com@gmail.com">soloclientlab.com@gmail.com</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 唯一数据源（V1.6）：T-20261216-002-产品经理-VERIFIED_STATES-v2.1-7states.json，原样内联，逐字段不改。
+  // 未列出的 43 州 + DC 一律走兜底文案，不出现任何天数。
+  var VERIFIED_STATES = {
+  "AZ": {
+    "name": "Arizona",
+    "deadline_days": 14,
+    "citation": "A.R.S. § 33-1321(D)",
+    "url": "https://www.azleg.gov/ars/33/01321.htm",
+    "trigger": "termination of the tenancy and delivery of possession and demand by the tenant",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:52+08:00",
+    "note": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays"
+  },
+  "MN": {
+    "name": "Minnesota",
+    "deadline_days": 21,
+    "citation": "Minn. Stat. § 504B.178, subd. 3(a)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
+    "trigger": "termination of the tenancy",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:52+08:00",
+    "note": "within three weeks; five-day rule in subd. 3(a)(2) applies only when the tenant leaves due to legal condemnation of the dwelling"
+  },
+  "KS": {
+    "name": "Kansas",
+    "deadline_days": 30,
+    "citation": "K.S.A. 58-2550(b)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "trigger": "termination of the tenancy, delivery of possession and demand by the tenant",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:53+08:00",
+    "note": "outer limit: in no event to exceed 30 days; also within 14 days after the landlord's determination of the amount of expenses/damages/charges"
+  },
+  "DE": {
+    "name": "Delaware",
+    "deadline_days": 20,
+    "citation": "25 Del. C. § 5514(e)",
+    "url": "https://delcode.delaware.gov/title25/c055/index.html#5514",
+    "trigger": "expiration or termination of the rental agreement",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:53+08:00",
+    "note": "applies if the landlord is not entitled to all or any portion of the security deposit"
+  },
+  "ND": {
+    "name": "North Dakota",
+    "deadline_days": 30,
+    "citation": "N.D.C.C. § 47-16-07.1(3)",
+    "url": "https://ndlegis.gov/cencode/t47c16.pdf",
+    "trigger": "termination of the lease and delivery of possession by the lessee",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T16:55+08:00",
+    "note": "written notice + itemization delivered or mailed within thirty days"
+  },
+  "CA": {
+    "name": "California",
+    "deadline_days": 21,
+    "citation": "Cal. Civ. Code § 1950.5(h)(1)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "trigger": "after the tenant has vacated the premises",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T17:06+08:00",
+    "note": "21 calendar days; not earlier than notice to terminate under Section 1946/1946.1 or Section 1161 CCP; or not earlier than 60 days before fixed-term lease expiration. 1-1 (CA) said 30 days in his post, statute says 21."
+  },
+  "FL": {
+    "name": "Florida",
+    "deadline_days": null,
+    "citation": "Fla. Stat. § 83.49(3)(a)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
+    "trigger": "termination of the rental agreement",
+    "verified_by": "研究专员（A01）",
+    "verified_at": "2026-12-15T17:07+08:00",
+    "note": "15 days if landlord does not intend to impose a claim; 30 days if landlord intends to impose a claim (written notice by certified mail); tenant has 15 days after receipt of notice to object in writing.",
+    "deadline_branches": [
+      {
+        "label": "If the landlord does not intend to impose a claim on the security deposit",
+        "days": 15,
+        "text": "the landlord must return the security deposit, together with interest if otherwise required, within 15 days after the termination of the rental agreement."
+      },
+      {
+        "label": "If the landlord intends to impose a claim on the deposit",
+        "days": 30,
+        "text": "the landlord must, within 30 days after the termination of the rental agreement, provide the tenant written notice by certified mail to the tenant’s last known mailing address or by e-mail in accordance with s. 83.505 of his or her intention to impose a claim on the deposit and the reason for imposing the claim."
+      }
+    ],
+    "tenant_objection": {
+      "label": "If the landlord sends that notice",
+      "days": 15,
+      "citation": "Fla. Stat. § 83.49(3)(b)",
+      "text": "Unless the tenant objects to the imposition of the landlord’s claim or the amount thereof within 15 days after receipt of the landlord’s notice of intention to impose a claim, the landlord may then deduct the amount of his or her claim and shall remit the balance of the deposit to the tenant within 30 days after the date of the notice of intention to impose a claim for damages."
+    }
+  }
+};
+
+  // 唯一数据源（V1.6r2）：T-20261216-003-产品经理-NOTICE_VERIFIED_STATES-v1-7states.json，原样内联。
+  var NOTICE_VERIFIED_STATES = {
+  "AZ": {
+    "name": "Arizona",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Make a demand for the return of the security deposit after termination of the tenancy and delivery of possession.",
+    "citation": "A.R.S. § 33-1321(D)",
+    "url": "https://www.azleg.gov/ars/33/01321.htm",
+    "quote": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays, after termination of the tenancy and delivery of possession and demand by the tenant the landlord shall provide the tenant an itemized list of all deductions together with the amount due and payable to the tenant, if any.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "MN": {
+    "name": "Minnesota",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Provide the tenant's mailing address or delivery instructions: the statute conditions the return on 'after receipt of the tenant's mailing address or delivery instructions' and treats a mailing correctly addressed according to the mailing address or delivery instructions furnished by the tenant as compliance (subd. 3(b)).",
+    "citation": "Minn. Stat. § 504B.178, subd. 3(a)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
+    "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building or dwelling in which the tenant lives for reasons not due to willful, malicious, or irresponsible conduct of the tenant, and after receipt of the tenant's mailing address or delivery instructions, return the deposit to the tenant, with interest thereon as provided in subdivision 2, or furnish to the tenant a written statement showing the specific reason for the withholding of the deposit or any portion thereof.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）",
+    "note": "Conditional, not an express 'tenant shall': in subd. 3(a) the phrase 'and after receipt of the tenant's mailing address or delivery instructions' sits inside the (2) five-day branch (tenant leaves because the dwelling is legally condemned); subd. 3(b) says a deposit or written statement 'correctly addressed according to the mailing address or delivery instructions furnished by the tenant' is sufficient compliance with the time requirement. The section states no duty to provide the address in so many words, no deadline for the tenant, and no penalty for not providing it. notice_required = true kept on that basis. Subd. 6 separately lets the tenant object within 20 days after written notice of a deposit transfer or assumption."
+  },
+  "KS": {
+    "name": "Kansas",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "K.S.A. 58-2550(b)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "quote": "If the tenant does not make such demand within 30 days after termination of the tenancy, the landlord shall mail that portion of the security deposit due the tenant to the tenant's last known address.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "DE": {
+    "name": "Delaware",
+    "notice_required": true,
+    "notice_days": null,
+    "what_tenant_must_do": "Provide the landlord a forwarding address in writing at or prior to the termination of the rental agreement.",
+    "citation": "25 Del. C. § 5514(h)",
+    "url": "https://delcode.delaware.gov/title25/c055/index.html#5514",
+    "quote": "All communications and notices, including the return of any security deposit under this section, shall be directed to the landlord at the address specified in the rental agreement and to the tenant at an address specified in the rental agreement or to a forwarding address, if provided in writing by the tenant at or prior to the termination of the rental agreement. Failure by the tenant to provide such address shall relieve the landlord of landlord’s responsibility to give notice herein and landlord’s liability for double the amount of the security deposit as provided herein, but the landlord shall continue to be liable to the tenant for any unused portion of the security deposit; provided, that the tenant shall make a claim in writing to the landlord within 1 year from the termination or expiration of the rental agreement.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "ND": {
+    "name": "North Dakota",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "N.D.C.C. § 47-16-07.1(3)",
+    "url": "https://ndlegis.gov/cencode/t47c16.pdf",
+    "quote": "Such itemization together with the amount due must be delivered or mailed to the lessee at the last address furnished lessor, along with a written notice within thirty days after termination of the lease and delivery of possession by the lessee.",
+    "verified_at": "2026-12-15T17:12+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "CA": {
+    "name": "California",
+    "notice_required": false,
+    "notice_days": null,
+    "what_tenant_must_do": null,
+    "citation": "Cal. Civ. Code § 1950.5(h)(6)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "quote": "Any mailings to the tenant pursuant to this subdivision shall be sent to the address provided by the tenant. If the tenant does not provide an address, mailings pursuant to this subdivision shall be sent to the unit that has been vacated.",
+    "verified_at": "2026-12-15T17:13+08:00",
+    "verified_by": "研究专员（A01）"
+  },
+  "FL": {
+    "name": "Florida",
+    "notice_required": true,
+    "notice_days": 7,
+    "what_tenant_must_do": "Give the landlord at least 7 days' written notice by certified mail or personal delivery before vacating or abandoning the premises, including the address where the tenant may be reached (tenant vacating before the end of the lease term, or in a week-to-week, month-to-month, quarter-to-quarter, or year-to-year tenancy, unless a written rental agreement provides otherwise).",
+    "citation": "Fla. Stat. § 83.49(5)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/83.49",
+    "quote": "Except when otherwise provided by the terms of a written rental agreement, any tenant who vacates or abandons the premises before the expiration of the term specified in the rental agreement, or any tenant who vacates or abandons premises which are the subject of a tenancy from week to week, month to month, quarter to quarter, or year to year, must give at least 7 days’ written notice by certified mail or personal delivery to the landlord before vacating or abandoning the premises, which notice must include the address where the tenant may be reached. Failure to give such notice relieves the landlord of the notice requirement of paragraph (3)(a) but does not waive any right the tenant may have to the security deposit or any part of it.",
+    "verified_at": "2026-12-15T17:13+08:00",
+    "verified_by": "研究专员（A01）",
+    "note": "Failure to give such notice relieves the landlord of the notice requirement of paragraph (3)(a) but does not waive any right the tenant may have to the security deposit or any part of it."
+  }
+};
+
+  var STATE_NAMES = [
+    ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],
+    ["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],
+    ["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],
+    ["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],
+    ["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],
+    ["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],
+    ["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],
+    ["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],
+    ["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]
+  ];
+
+  // 逐条反驳句（spec §1.2 原文）
+  var REASONS = {
+    wear: {
+      label: "Normal wear and tear",
+      rebuttal: "I dispute this charge: this is normal wear and tear, not damage I caused.",
+      evidence: "I have move-in and move-out photos that show the condition."
+    },
+    clean: {
+      label: "I have photos or video showing it was clean",
+      rebuttal: "I dispute this charge: I have photos or video showing this item was clean at move-out.",
+      evidence: "I can send copies of those photos or video."
+    },
+    noreceipt: {
+      label: "No itemized receipt or invoice",
+      rebuttal: "I dispute this charge: I have not received an itemized receipt or invoice for it.",
+      evidence: "Please send the itemized receipt or invoice for this charge."
+    },
+    paid: {
+      label: "I already paid for this",
+      rebuttal: "I dispute this charge: I already paid for this item separately.",
+      evidence: "I can send proof of that payment."
+    },
+    fullrepl: {
+      label: "The notice or photos don't justify a full replacement charge",
+      rebuttal: "I dispute this charge: your notice and photos do not support a full replacement charge for this item.",
+      evidence: "I can send the move-out photos and video I took."
+    },
+    other: {
+      label: "Other (type it)",
+      rebuttal: "",
+      evidence: "I have the related photos and receipts and can send copies."
+    }
+  };
+  var REASON_ORDER = ["wear", "clean", "noreceipt", "paid", "fullrepl", "other"];
+
+  var CHECKLIST = [
+    "Photos or video from move-in day",
+    "Photos or video from move-out day (walls, floors, carpet, fixtures)",
+    "The landlord's itemized deduction list, and the date you received it",
+    "The move-in inspection report, if you have one",
+    "Your lease and any written notice you sent",
+    "Proof of rent paid through move-out",
+    "A copy of the letter you mail",
+    "The Certified Mail receipt (tracking number)"
+  ];
+
+  var NEXT_STEPS = [
+    { title: "Mail it yourself.", body: "Print and sign your letter, send it by USPS Certified Mail with Return Receipt, and keep the receipt and a copy." },
+    { title: "No written reply by your reply-by date?", body: "Contact a local legal aid office or your state's consumer protection office, and ask whether the landlord missed your state's deposit deadline." },
+    { title: "Still unresolved?", body: "Ask legal aid whether small claims court is an option; filing fees and rules depend on your state." }
+  ];
+
+  var DEADLINE_FALLBACK = "We haven't checked your state's deposit deadline against the official statute yet. The rebuttal works without it — contact your local legal aid office before relying on a deadline.";
+  var NOTICE_FALLBACK = "We haven't checked your state's notice requirement against the official statute yet. Contact your local legal aid office before relying on a notice rule.";
+  var CONTACT_EMAIL = "soloclientlab.com@gmail.com";
+
+  var stateSel = document.getElementById("state");
+  var receivedInput = document.getElementById("received");
+  var replyDaysInput = document.getElementById("replydays");
+  var rowsEl = document.getElementById("rows");
+  var addRowBtn = document.getElementById("addrow");
+  var buildBtn = document.getElementById("build");
+  var errorEl = document.getElementById("error");
+  var letterEl = document.getElementById("letterText");
+  var followupEl = document.getElementById("followupText");
+  var timelineEl = document.getElementById("timelineList");
+  var checklistEl = document.getElementById("checklistList");
+  var toastEl = document.getElementById("toast");
+  var step2 = document.getElementById("step2");
+  var lawDeadline = document.getElementById("lawDeadline");
+  var lawNotice = document.getElementById("lawNotice");
+  var outputs = document.getElementById("outputs");
+  var lastBuilt = null;
+
+  STATE_NAMES.forEach(function (entry) {
+    var opt = document.createElement("option");
+    opt.value = entry[0];
+    opt.textContent = entry[1];
+    stateSel.appendChild(opt);
+  });
+
+  function stateName(code) {
+    for (var i = 0; i < STATE_NAMES.length; i++) if (STATE_NAMES[i][0] === code) return STATE_NAMES[i][1];
+    return code;
+  }
+
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = startOfDay(d); x.setDate(x.getDate() + n); return x; }
+  function fmtDate(d) {
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return m[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function parseDateInput(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function parseAmount(raw) {
+    var cleaned = String(raw || "").trim().replace(/[$, \s]/g, "");
+    if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+    var n = Number(cleaned);
+    if (!isFinite(n) || n < 0) return null;
+    return n;
+  }
+  function fmtMoney(n) {
+    var whole = Math.floor(n);
+    var cents = Math.round((n - whole) * 100);
+    if (cents === 100) { whole += 1; cents = 0; }
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + s + (cents ? "." + String(cents).padStart(2, "0") : "");
+  }
+
+  function linkA(url) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.textContent = "link";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function singleDeadlineText(s) {
+    // trigger 以 "after " 开头时用 after（并把 trigger 自带的 after 去掉，避免 after after）；其余用 from
+    var prep = /^after\s/.test(s.trigger) ? "after" : "from";
+    var trig = s.trigger.replace(/^after\s+/, "");
+    return "State deadline: " + s.deadline_days + " days " + prep + " " + trig + " — cite: " + s.citation + " ";
+  }
+
+  // 时间线/信里用的纯文本州法段（单值 6 州）
+  function singleDeadlinePlain(s) {
+    var prep = /^after\s/.test(s.trigger) ? "after" : "from";
+    var trig = s.trigger.replace(/^after\s+/, "");
+    return "State deadline: " + s.deadline_days + " days " + prep + " " + trig + " — cite: " + s.citation + " (" + s.url + ").";
+  }
+
+  // ---------- State table (verified states only) ----------
+  (function renderStateTable() {
+    var tbody = document.getElementById("stateTbody");
+    Object.keys(VERIFIED_STATES).forEach(function (code) {
+      var s = VERIFIED_STATES[code];
+      var n = NOTICE_VERIFIED_STATES[code];
+      var tr = document.createElement("tr");
+      var deadlineCell = s.deadline_branches
+        ? "15 / 30"
+        : String(s.deadline_days) + " days";
+      var noticeCell = n
+        ? (n.notice_required ? "Checked — tenant action required" : "Checked — no tenant notice requirement found")
+        : "Not checked yet";
+      var checkedText = "2026-12-15 " + String(s.verified_at).slice(11, 16) + " UTC+8 (A01)";
+      var cells = [s.name + " (" + code + ")", deadlineCell, noticeCell, "", checkedText];
+      cells.forEach(function (text, i) {
+        var td = document.createElement("td");
+        if (i === 3) {
+          td.appendChild(document.createTextNode(s.citation + " "));
+          td.appendChild(linkA(s.url));
+          if (s.tenant_objection && s.tenant_objection.citation) {
+            td.appendChild(document.createTextNode(" ; objection: " + s.tenant_objection.citation));
+          }
+        } else {
+          td.textContent = text;
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    var covered = Object.keys(VERIFIED_STATES).length;
+    var rest = 50 - covered;
+    var note = document.getElementById("fallbackNote");
+    note.textContent = "All other states (" + rest + " states + DC): not checked against the official statute yet — no days are shown. Contact your local legal aid office before relying on a deadline.";
+  })();
+
+  // ---------- Step 2 renderers ----------
+  function fillDeadline(container, code, received) {
+    container.innerHTML = "";
+    var s = VERIFIED_STATES[code];
+    if (!s) {
+      var f = document.createElement("p");
+      f.textContent = DEADLINE_FALLBACK;
+      container.appendChild(f);
+      return;
+    }
+    if (s.deadline_branches) {
+      var intro = document.createElement("p");
+      intro.textContent = "State deadline: two deadlines under Fla. Stat. § 83.49(3)(a) — it depends on whether the landlord intends to impose a claim on the deposit:";
+      container.appendChild(intro);
+      var ul = document.createElement("ul");
+      s.deadline_branches.forEach(function (b) {
+        var li = document.createElement("li");
+        li.appendChild(document.createTextNode(b.label + ": " + b.text + " — cite: " + s.citation + " ("));
+        li.appendChild(linkA(s.url));
+        li.appendChild(document.createTextNode(")"));
+        ul.appendChild(li);
+      });
+      if (s.tenant_objection) {
+        var li2 = document.createElement("li");
+        li2.appendChild(document.createTextNode(s.tenant_objection.label + ": " + s.tenant_objection.text + " — cite: " + s.tenant_objection.citation + " ("));
+        li2.appendChild(linkA(s.url));
+        li2.appendChild(document.createTextNode(")"));
+        ul.appendChild(li2);
+      }
+      container.appendChild(ul);
+      // FL 不出单一推算日期
+      return;
+    }
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(singleDeadlineText(s) + "("));
+    p.appendChild(linkA(s.url));
+    p.appendChild(document.createTextNode(")"));
+    container.appendChild(p);
+    if (received) {
+      var computed = addDays(received, s.deadline_days);
+      var c = document.createElement("p");
+      c.className = "muted";
+      c.textContent = "If the clock started on " + fmtDate(received) + " (the date you entered): about " + fmtDate(computed) + " (rough estimate, calendar days). Check the trigger wording above — the clock may start on a different date.";
+      container.appendChild(c);
+    }
+  }
+
+  function fillNotice(container, code) {
+    container.innerHTML = "";
+    var n = NOTICE_VERIFIED_STATES[code];
+    if (!n) {
+      var f = document.createElement("p");
+      f.textContent = NOTICE_FALLBACK;
+      container.appendChild(f);
+      return;
+    }
+    var p = document.createElement("p");
+    if (n.notice_required) {
+      p.appendChild(document.createTextNode("Notice requirement: " + n.what_tenant_must_do + " — cite: " + n.citation + " ("));
+    } else {
+      p.appendChild(document.createTextNode("Notice requirement: no tenant notice requirement found in the statute section checked — cite: " + n.citation + " ("));
+    }
+    p.appendChild(linkA(n.url));
+    p.appendChild(document.createTextNode(")"));
+    container.appendChild(p);
+  }
+
+  function renderStateLaw() {
+    var code = stateSel.value;
+    if (!code) { step2.classList.add("hidden"); return; }
+    step2.classList.remove("hidden");
+    var received = parseDateInput(receivedInput.value);
+    fillDeadline(lawDeadline, code, received);
+    fillNotice(lawNotice, code);
+  }
+
+  // ---------- Step 3: rows ----------
+  function makeRow() {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML =
+      '<div class="rowtop"><span class="rownum"></span><button type="button" class="remove">Remove</button></div>' +
+      '<div class="grid2">' +
+        '<label class="fld"><span>Item</span><input type="text" class="item" placeholder="carpet replacement"></label>' +
+        '<label class="fld"><span>Amount ($)</span><input type="number" class="amount" min="0" step="0.01" inputmode="decimal" placeholder="250"></label>' +
+      '</div>' +
+      '<label class="fld"><span>Why you dispute it</span><select class="reason"></select></label>' +
+      '<label class="fld otherwrap" hidden><span>Your reason (one sentence)</span><input type="text" class="other" placeholder="the charge is higher than the item was worth"></label>' +
+      '<div class="rebuttal"><span class="rlabel">Your rebuttal:</span><span class="rtext"></span></div>';
+    var sel = row.querySelector(".reason");
+    var first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Choose a reason";
+    sel.appendChild(first);
+    REASON_ORDER.forEach(function (key) {
+      var opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = REASONS[key].label;
+      sel.appendChild(opt);
+    });
+    var otherWrap = row.querySelector(".otherwrap");
+    var rtext = row.querySelector(".rtext");
+    function updateRebuttal() {
+      var v = sel.value;
+      if (v === "other") {
+        var t = row.querySelector(".other").value.trim();
+        rtext.textContent = t ? ("I dispute this charge: " + t.replace(/[.\s]+$/, "") + ".") : "Type your reason above to see your rebuttal.";
+      } else if (v) {
+        rtext.textContent = REASONS[v].rebuttal;
+      } else {
+        rtext.textContent = "Pick a reason to see your rebuttal.";
+      }
+    }
+    sel.addEventListener("change", function () {
+      otherWrap.hidden = sel.value !== "other";
+      updateRebuttal();
+    });
+    row.querySelector(".other").addEventListener("input", updateRebuttal);
+    row.querySelector(".remove").addEventListener("click", function () {
+      if (rowsEl.querySelectorAll(".row").length <= 1) {
+        row.querySelector(".item").value = "";
+        row.querySelector(".amount").value = "";
+        sel.value = "";
+        otherWrap.hidden = true;
+        row.querySelector(".other").value = "";
+        updateRebuttal();
+        return;
+      }
+      row.parentNode.removeChild(row);
+      renumber();
+    });
+    updateRebuttal();
+    rowsEl.appendChild(row);
+    renumber();
+  }
+
+  function renumber() {
+    var rows = rowsEl.querySelectorAll(".row");
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].querySelector(".rownum").textContent = "Deduction " + (i + 1);
+      rows[i].querySelector(".remove").style.display = rows.length > 1 ? "" : "none";
+    }
+  }
+
+  addRowBtn.addEventListener("click", function () { makeRow(); });
+  makeRow();
+
+  CHECKLIST.forEach(function (text, i) {
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "chk" + i;
+    var span = document.createElement("span");
+    span.textContent = text;
+    label.appendChild(cb);
+    label.appendChild(span);
+    li.appendChild(label);
+    checklistEl.appendChild(li);
+  });
+
+  NEXT_STEPS.forEach(function (step, i) {
+    var li = document.createElement("li");
+    var wrap = document.createElement("span");
+    wrap.className = "nswrap";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = "ns" + i;
+    var txt = document.createElement("span");
+    var t = document.createElement("span");
+    t.className = "nstitle";
+    t.textContent = step.title;
+    txt.appendChild(t);
+    txt.appendChild(document.createTextNode(" " + step.body));
+    var you = document.createElement("span");
+    you.className = "nsyou";
+    you.textContent = "You do this — not us.";
+    txt.appendChild(you);
+    wrap.appendChild(cb);
+    wrap.appendChild(txt);
+    li.appendChild(wrap);
+    document.getElementById("nextStepsList").appendChild(li);
+  });
+
+  stateSel.addEventListener("change", renderStateLaw);
+  receivedInput.addEventListener("change", renderStateLaw);
+
+  function showError(text) {
+    errorEl.innerHTML = "";
+    var p = document.createElement("div");
+    p.textContent = text;
+    errorEl.appendChild(p);
+    var p2 = document.createElement("div");
+    p2.style.marginTop = "6px";
+    p2.appendChild(document.createTextNode("Still stuck? Email "));
+    var a = document.createElement("a");
+    a.href = "mailto:" + CONTACT_EMAIL;
+    a.textContent = CONTACT_EMAIL;
+    p2.appendChild(a);
+    errorEl.appendChild(p2);
+    errorEl.hidden = false;
+  }
+  function clearError() { errorEl.hidden = true; errorEl.innerHTML = ""; }
+
+  function collect() {
+    var stateCode = stateSel.value;
+    if (!stateCode) return { error: "Pick a state and add at least one deduction to see your rebuttal." };
+    var rows = [];
+    var nodes = rowsEl.querySelectorAll(".row");
+    for (var i = 0; i < nodes.length; i++) {
+      var item = nodes[i].querySelector(".item").value.trim();
+      var amountRaw = nodes[i].querySelector(".amount").value;
+      var reason = nodes[i].querySelector(".reason").value;
+      var other = nodes[i].querySelector(".other").value.trim();
+      var hasAny = item || amountRaw || reason || other;
+      if (!hasAny) continue;
+      if (!item) return { error: "Add an item name for each deduction, e.g. carpet replacement." };
+      if (!reason) return { error: "Pick why you dispute each deduction (the last choice lets you type it)." };
+      var amt = parseAmount(amountRaw);
+      if (amt === null) return { error: "Enter the amount as a number, e.g. 250." };
+      if (reason === "other" && !other) return { error: "Type your reason for the deduction you marked Other." };
+      rows.push({ item: item, amount: amt, reason: reason, other: other });
+    }
+    if (!rows.length) return { error: "Pick a state and add at least one deduction to see your rebuttal." };
+    var replyDays = parseInt(replyDaysInput.value, 10);
+    if (!isFinite(replyDays) || replyDays < 1 || replyDays > 120) replyDays = 14;
+    return { stateCode: stateCode, rows: rows, replyDays: replyDays, received: parseDateInput(receivedInput.value) };
+  }
+
+  function reasonSentence(row) {
+    if (row.reason === "other") {
+      var t = row.other.replace(/[.\s]+$/, "");
+      return "I dispute this charge: " + t + ".";
+    }
+    return REASONS[row.reason].rebuttal;
+  }
+  function evidenceLine(row) { return REASONS[row.reason].evidence; }
+
+  function stateParagraph(code) {
+    var s = VERIFIED_STATES[code];
+    if (!s) return null;
+    if (s.deadline_branches) {
+      var parts = [];
+      s.deadline_branches.forEach(function (b) { parts.push(b.label + ": " + b.text); });
+      return "Under Fla. Stat. § 83.49(3)(a) (" + s.url + "): " + parts.join(" ");
+    }
+    return singleDeadlinePlain(s);
+  }
+
+  function buildLetters(data) {
+    var total = 0;
+    data.rows.forEach(function (r) { total += r.amount; });
+    var lines = [];
+    lines.push("[Your name]");
+    lines.push("[Your address]");
+    lines.push("");
+    lines.push("[Date]");
+    lines.push("");
+    lines.push("[Landlord name]");
+    lines.push("[Landlord address]");
+    lines.push("");
+    lines.push("Re: Disputed deductions from my security deposit — [Rental address]");
+    lines.push("");
+    lines.push("I moved out of [Rental address] on [Move-out date]. I received your deduction list for my security deposit, which keeps " + fmtMoney(total) + ". I dispute " + fmtMoney(total) + " of that amount, item by item:");
+    lines.push("");
+    data.rows.forEach(function (r) {
+      lines.push("- " + fmtMoney(r.amount) + " — " + r.item + ": " + reasonSentence(r) + " " + evidenceLine(r));
+    });
+    lines.push("");
+    var sp = stateParagraph(data.stateCode);
+    if (sp) {
+      lines.push(sp);
+      lines.push("");
+    }
+    lines.push("Please respond in writing by [reply-by date]. I am keeping copies of this letter, your deduction list, and my move-out photos and video.");
+    var letter = lines.join("\n");
+
+    var today = startOfDay(new Date());
+    var replyBy = addDays(today, data.replyDays);
+    var newReplyBy = addDays(replyBy, 14);
+    var f = [];
+    f.push("[Your name]");
+    f.push("[Your address]");
+    f.push("");
+    f.push("[Date]");
+    f.push("");
+    f.push("[Landlord name]");
+    f.push("[Landlord address]");
+    f.push("");
+    f.push("Re: Follow-up to my dispute letter of [date] — [Rental address]");
+    f.push("");
+    f.push("On [date] I sent you my dispute letter about the deductions from my security deposit for [Rental address] by USPS Certified Mail (no. [Certified Mail no.]). The reply-by date I gave in that letter was [reply-by date] (" + fmtDate(replyBy) + " if you send today), and I have not received a written reply.");
+    f.push("");
+    f.push("I am giving you until [new reply-by date] (" + fmtDate(newReplyBy) + " if you send today) to respond in writing. If I do not hear from you by then, I will contact a local legal aid office or my state's consumer protection office and ask whether small claims court is an option.");
+    f.push("");
+    f.push("I am keeping copies of my letter, the Certified Mail receipt, your deduction list, and my move-out photos and video.");
+    var followup = f.join("\n");
+
+    return { letter: letter, followup: followup, today: today, replyBy: replyBy, newReplyBy: newReplyBy };
+  }
+
+  function renderRebuttalSummary(data) {
+    var ul = document.getElementById("rebuttalSummary");
+    ul.innerHTML = "";
+    var total = 0;
+    data.rows.forEach(function (r) {
+      total += r.amount;
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = fmtMoney(r.amount) + " — " + r.item + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(reasonSentence(r)));
+      ul.appendChild(li);
+    });
+    var li2 = document.createElement("li");
+    li2.style.fontWeight = "600";
+    li2.textContent = "Total disputed: " + fmtMoney(total);
+    ul.appendChild(li2);
+  }
+
+  function renderTimeline(data, built) {
+    timelineEl.innerHTML = "";
+    function add(when, text) {
+      var li = document.createElement("li");
+      var w = document.createElement("span");
+      w.style.fontWeight = "600";
+      w.textContent = when;
+      li.appendChild(w);
+      li.appendChild(document.createElement("br"));
+      li.appendChild(document.createTextNode(text));
+      timelineEl.appendChild(li);
+    }
+    add(fmtDate(built.today), "Sign the letter, print it, and mail it. Ask for USPS Certified Mail with Return Receipt, and keep the receipt.");
+    add(fmtDate(built.replyBy) + " (" + data.replyDays + " days from today)", "If no written reply has arrived, send the follow-up letter.");
+    add(fmtDate(built.newReplyBy) + " (" + (data.replyDays + 14) + " days from today)", "Still no reply: contact a local legal aid office or your state's consumer protection office, and ask whether small claims court is an option.");
+    var s = VERIFIED_STATES[data.stateCode];
+    if (s) {
+      var li = document.createElement("li");
+      var w = document.createElement("span");
+      w.style.fontWeight = "600";
+      w.textContent = "State deadline (" + s.name + ") — checked against the official statute";
+      li.appendChild(w);
+      li.appendChild(document.createElement("br"));
+      if (s.deadline_branches) {
+        var intro = document.createElement("div");
+        intro.textContent = "State deadline: two deadlines under Fla. Stat. § 83.49(3)(a) — it depends on whether the landlord intends to impose a claim on the deposit:";
+        li.appendChild(intro);
+        var ul = document.createElement("ul");
+        s.deadline_branches.forEach(function (b) {
+          var bli = document.createElement("li");
+          bli.appendChild(document.createTextNode(b.label + ": " + b.text + " — cite: " + s.citation + " ("));
+          bli.appendChild(linkA(s.url));
+          bli.appendChild(document.createTextNode(")"));
+          ul.appendChild(bli);
+        });
+        if (s.tenant_objection) {
+          var oli = document.createElement("li");
+          oli.appendChild(document.createTextNode(s.tenant_objection.label + ": " + s.tenant_objection.text + " — cite: " + s.tenant_objection.citation + " ("));
+          oli.appendChild(linkA(s.url));
+          oli.appendChild(document.createTextNode(")"));
+          ul.appendChild(oli);
+        }
+        li.appendChild(ul);
+      } else {
+        li.appendChild(document.createTextNode(singleDeadlineText(s) + "("));
+        li.appendChild(linkA(s.url));
+        li.appendChild(document.createTextNode(")"));
+        if (data.received) {
+          var computed = addDays(data.received, s.deadline_days);
+          var div = document.createElement("div");
+          div.className = "muted";
+          div.textContent = "If the clock started on " + fmtDate(data.received) + " (the date you entered): about " + fmtDate(computed) + " (rough estimate, calendar days). Check the trigger wording above — the clock may start on a different date.";
+          li.appendChild(div);
+        }
+      }
+      timelineEl.appendChild(li);
+    } else {
+      var li2 = document.createElement("li");
+      var w2 = document.createElement("span");
+      w2.style.fontWeight = "600";
+      w2.textContent = "State deadline — not shown for " + stateName(data.stateCode);
+      li2.appendChild(w2);
+      li2.appendChild(document.createElement("br"));
+      li2.appendChild(document.createTextNode(DEADLINE_FALLBACK));
+      timelineEl.appendChild(li2);
+    }
+  }
+
+  function build() {
+    clearError();
+    toastEl.textContent = "";
+    var data = collect();
+    if (data.error) {
+      showError(data.error);
+      return;
+    }
+    var built = buildLetters(data);
+    lastBuilt = { data: data, built: built };
+    letterEl.textContent = built.letter;
+    followupEl.textContent = built.followup;
+    renderRebuttalSummary(data);
+    renderTimeline(data, built);
+    outputs.classList.remove("hidden");
+    outputs.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  buildBtn.addEventListener("click", build);
+
+  function combinedText() {
+    if (!lastBuilt) return "";
+    return [
+      "=== YOUR REBUTTAL ===",
+      Array.prototype.map.call(document.querySelectorAll("#rebuttalSummary li"), function (li) { return "- " + li.textContent; }).join("\n"),
+      "",
+      "=== YOUR NEXT STEPS ===",
+      Array.prototype.map.call(document.querySelectorAll("#nextStepsList li"), function (li) {
+        var cb = li.querySelector("input");
+        return "[" + (cb && cb.checked ? "x" : " ") + "] " + li.textContent;
+      }).join("\n"),
+      "",
+      "=== YOUR DISPUTE LETTER ===",
+      letterEl.textContent,
+      "",
+      "=== FOLLOW-UP LETTER ===",
+      followupEl.textContent,
+      "",
+      "=== YOUR TIMELINE ===",
+      Array.prototype.map.call(timelineEl.querySelectorAll("li"), function (li) { return "- " + li.textContent; }).join("\n"),
+      "",
+      "=== EVIDENCE CHECKLIST ===",
+      Array.prototype.map.call(checklistEl.querySelectorAll("li"), function (li, i) {
+        var cb = li.querySelector("input");
+        return "[" + (cb && cb.checked ? "x" : " ") + "] " + (i + 1) + ". " + li.querySelector("span").textContent;
+      }).join("\n"),
+      "",
+      "You mail it yourself. We don't mail, call, or file anything for you.",
+      "We don't call your landlord or follow up for you. You send everything yourself.",
+      "General information and a template, not legal advice. No outcome is guaranteed.",
+      "Everything stays in your browser. Nothing you type is uploaded or saved."
+    ].join("\n");
+  }
+
+  function copyText(text, label) {
+    function done() { toastEl.textContent = label; setTimeout(function () { toastEl.textContent = ""; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!lastBuilt) { build(); if (!lastBuilt) return; }
+      var which = btn.getAttribute("data-copy");
+      var text = which === "letter" ? letterEl.textContent : followupEl.textContent;
+      copyText(text, "Copied.");
+    });
+  });
+
+  document.getElementById("copyAll").addEventListener("click", function () {
+    if (!lastBuilt) { build(); if (!lastBuilt) return; }
+    copyText(combinedText(), "Copied.");
+  });
+
+  document.getElementById("downloadTxt").addEventListener("click", function () {
+    if (!lastBuilt) { build(); if (!lastBuilt) return; }
+    var blob = new Blob([combinedText()], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "deposit-dispute-letter.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  });
+
+  document.getElementById("printPdf").addEventListener("click", function () {
+    if (!lastBuilt) { build(); if (!lastBuilt) return; }
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
